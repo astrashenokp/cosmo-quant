@@ -1,10 +1,12 @@
 # cosmo-quant
 
-Educational game about qubits for learners in Ukraine. Idea stage: no code, no stack, name not final ("QubitQuest" is taken).
+**Read `docs/PLAN.md` first, every session, and keep it up to date.**
+
+Learning tool that helps people picture quantum programming; MVP is one qubit. Docs stage: no code yet. Name not final ("QubitQuest" is taken). Free tools only; security matters; the user does all commits.
 
 - Materials: `docs/`; our research: `docs/research/` (start with `00-summary.md`).
 - Notes marked as AI-compiled are not verified. Check the original before citing (`docs/download.py` fetches PDFs into `docs/originals/`).
-- Game text and docs are in Ukrainian; agent files in English.
+- Languages: the app is in English and Ukrainian (English written first, Ukrainian alongside). Agent files and design docs in English.
 
 ## Agents (`.claude/agents/`)
 - Idea: `researcher` → `idea-critic`

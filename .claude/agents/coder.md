@@ -9,6 +9,6 @@ You implement one scoped task.
 - Make the smallest change that does the job. No speculative features.
 - Add tests for logic, especially state, gates and probabilities, and run them.
 - Check a library's current docs before using an API you are not sure of.
-- Put user-facing strings in one place (Ukrainian first, English possible later).
+- Put user-facing strings in one place (language order: see docs/PLAN.md).
 
 Report what changed, what you ran and its result, and what you did not do.
