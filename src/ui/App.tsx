@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
-import { parseProgress } from "../missions/progress";
+import { TOPICS, parseSolved } from "../course";
+import type { Topic } from "../course/task";
 import type { ThreeSphere } from "../render/ThreeSphere";
-import type { Vec3 } from "../sim/qubit";
 import { Lab } from "./Lab";
-import { Missions } from "./Missions";
+import { TopicPage, type Place } from "./TopicPage";
 import type { Scene } from "./scene";
 import { t, type Lang } from "./strings";
+import { Topics } from "./Topics";
 
 const savedLang = (): Lang => {
   try {
@@ -15,36 +16,39 @@ const savedLang = (): Lang => {
   return navigator.language.startsWith("uk") ? "uk" : "en";
 };
 
-const savedProgress = () => {
+const savedSolved = () => {
   try {
-    return parseProgress(localStorage.getItem("qubit-lab:progress"));
+    return parseSolved(localStorage.getItem("qubit-lab:solved"));
   } catch {
-    return parseProgress(null);
+    return [];
   }
 };
 
 export function App() {
-  // Held here so that visiting the free lab does not lose the player's place.
-  const [progress, setProgress] = useState(savedProgress);
+  const [solved, setSolved] = useState<string[]>(savedSolved);
+  // Held here so that visiting the free lab does not lose the reader's place.
+  const [topicId, setTopicId] = useState<Topic["id"]>("measurement");
+  const [places, setPlaces] = useState<Partial<Record<Topic["id"], Place>>>({});
+  const topic = TOPICS.find((item) => item.id === topicId)!;
+  const place = places[topicId] ?? { part: "learn", lesson: 0, task: 0, visual: false };
   const [lang, setLang] = useState<Lang>(savedLang);
-  const [mode, setMode] = useState<"missions" | "lab">("missions");
+  const [mode, setMode] = useState<"topics" | "topic" | "lab">("topics");
   const [scene, setScene] = useState<Scene>({ path: [[0, 0, 1]] });
   const [noWebgl, setNoWebgl] = useState(false);
   const [ready, setReady] = useState(false);
   const [lost, setLost] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const sphere = useRef<ThreeSphere | null>(null);
-  const pick = useRef<((v: Vec3) => void) | null>(null);
-  const onPick = useCallback((handler: ((v: Vec3) => void) | null) => {
-    pick.current = handler;
-  }, []);
+  // The topic list has no sphere; tasks show it only when asked, without moving the text.
+  const layout = mode === "topics" ? "reading"
+    : mode === "topic" && place.part !== "learn" ? (place.visual ? "task" : "task off") : undefined;
 
   useEffect(() => {
     let gone = false;
     import("../render/ThreeSphere")
       .then(({ ThreeSphere }) => {
         if (gone) return;
-        sphere.current = new ThreeSphere(host.current!, setLost, (v) => pick.current?.(v));
+        sphere.current = new ThreeSphere(host.current!, setLost);
         setReady(true);
       })
       .catch(() => setNoWebgl(true));
@@ -54,11 +58,7 @@ export function App() {
     };
   }, []);
 
-  // The arrow moves only when the path changes; guesses and axes update in place.
-  useEffect(() => {
-    sphere.current?.setMarks(scene);
-  }, [ready, scene.hidden, scene.ghost, scene.axis]);
-
+  // The arrow moves only when the path changes.
   useEffect(() => {
     sphere.current?.show(scene.path, { trail: scene.trail ?? false });
   }, [ready, scene.path]);
@@ -69,9 +69,9 @@ export function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem("qubit-lab:progress", JSON.stringify(progress));
+      localStorage.setItem("qubit-lab:solved", JSON.stringify(solved));
     } catch { /* storage can be blocked */ }
-  }, [progress]);
+  }, [solved]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -89,7 +89,7 @@ export function App() {
           <p>{t(lang, "tagline")}</p>
         </div>
         <div class="row header-actions">
-          <button aria-pressed={mode === "missions"} onClick={() => setMode("missions")}>{t(lang, "missions")}</button>
+          <button aria-pressed={mode !== "lab"} onClick={() => setMode("topics")}>{t(lang, "topics")}</button>
           <button aria-pressed={mode === "lab"} onClick={() => setMode("lab")}>{t(lang, "freeLab")}</button>
           <button lang={lang === "en" ? "uk" : "en"} onClick={() => setLang(lang === "en" ? "uk" : "en")}>
             {t(lang, "language")}
@@ -97,9 +97,10 @@ export function App() {
         </div>
       </header>
 
-      <main>
+      <main class={layout}>
         <section class="stage">
           <div class="canvas" ref={host} />
+          <p class="sphere-off">{t(lang, "sphereOff")}</p>
           {noWebgl || lost ? (
             <p class="fallback">{t(lang, "noWebgl")}</p>
           ) : (
@@ -108,11 +109,15 @@ export function App() {
         </section>
 
         <aside>
-          {mode === "missions" ? (
-            <Missions lang={lang} progress={progress} setProgress={setProgress} show={setScene} onPick={onPick} />
-          ) : (
-            <Lab lang={lang} show={setScene} />
+          {mode === "topics" && <Topics lang={lang} solved={solved} open={(id) => { setTopicId(id); setMode("topic"); }} />}
+          {mode === "topic" && (
+            <TopicPage
+              key={topicId} lang={lang} topic={topic} place={place} show={setScene} back={() => setMode("topics")}
+              setPlace={(next) => setPlaces({ ...places, [topicId]: next })}
+              solved={solved} onSolved={(id) => solved.includes(id) || setSolved([...solved, id])}
+            />
           )}
+          {mode === "lab" && <Lab lang={lang} show={setScene} />}
         </aside>
       </main>
     </>

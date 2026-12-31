@@ -85,10 +85,6 @@ export class ThreeSphere {
   private sparks: THREE.Points;
   private labels: THREE.Sprite[] = [];
   private queue: THREE.Vector3[][] = [];
-  private hidden = false;
-  private ghost: THREE.ArrowHelper;
-  private rod: THREE.Mesh;
-  private pressed: { id: number; x: number; y: number } | null = null;
   private frame = 0;
   private animation: { points: THREE.Vector3[]; start: number; duration: number } | null = null;
   private tilt = new THREE.Vector2();
@@ -99,11 +95,7 @@ export class ThreeSphere {
     return this.motion.matches;
   }
 
-  constructor(
-    private host: HTMLElement,
-    private onLost: (lost: boolean) => void,
-    private onPick: (v: Vec3) => void,
-  ) {
+  constructor(private host: HTMLElement, private onLost: (lost: boolean) => void) {
     // Fail quietly before Three.js logs its own errors.
     if (!document.createElement("canvas").getContext("webgl2")) throw new Error("WebGL 2 unavailable");
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -175,15 +167,6 @@ export class ThreeSphere {
     this.sparks.frustumCulled = false;
     this.world.add(this.sparks);
 
-    this.ghost = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 1, 0xffc14d, 0.18, 0.12);
-    this.ghost.visible = false;
-    this.rod = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.014, 0.014, 2.5, 12),
-      new THREE.MeshBasicMaterial({ color: 0xff7ad9, transparent: true, opacity: 0.85 }),
-    );
-    this.rod.visible = false;
-    this.world.add(this.ghost, this.rod);
-
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enablePan = false;
     this.controls.enableZoom = false;
@@ -196,16 +179,6 @@ export class ThreeSphere {
     canvas.addEventListener("keydown", this.onKey);
     canvas.addEventListener("pointermove", this.onPointer);
     canvas.addEventListener("pointerleave", this.onLeave);
-    canvas.addEventListener("pointerdown", (e) => {
-      // Only a first finger or the left button; a second finger cancels the tap.
-      this.pressed = e.isPrimary && e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
-    });
-    // Dragging away and back is not a tap.
-    canvas.addEventListener("pointermove", (e) => {
-      const from = this.pressed;
-      if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 6) this.pressed = null;
-    });
-    canvas.addEventListener("pointerup", this.onTap);
     canvas.addEventListener("webglcontextrestored", () => {
       this.onLost(false);
       this.invalidate();
@@ -229,43 +202,6 @@ export class ThreeSphere {
     this.controls.enableDamping = !this.calm;
     this.invalidate();
   }
-
-  /** Blind mode, the player's guess and the gate's rotation axis. */
-  setMarks({ hidden = false, ghost = null, axis = null }: { hidden?: boolean; ghost?: Vec3 | null; axis?: Vec3 | null }) {
-    this.hidden = hidden;
-    if (hidden) {
-      this.animation = null;
-      this.queue = [];
-      this.trail.geometry.setDrawRange(0, 0);
-    }
-    this.arrow.visible = !hidden;
-    this.ghost.visible = !!ghost;
-    if (ghost) {
-      const to = scene3(ghost);
-      this.ghost.setDirection(to.clone().normalize());
-      this.ghost.setLength(to.length(), 0.18, 0.12);
-    }
-    this.rod.visible = !!axis;
-    if (axis) this.rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), scene3(axis).normalize());
-    this.invalidate();
-  }
-
-  // A tap (not a drag) picks a point on the near side of the sphere.
-  private onTap = (event: PointerEvent) => {
-    const from = this.pressed;
-    this.pressed = null;
-    if (!from || from.id !== event.pointerId) return;
-    const box = this.renderer.domElement.getBoundingClientRect();
-    const ray = new THREE.Raycaster();
-    ray.setFromCamera(new THREE.Vector2(
-      ((event.clientX - box.left) / box.width) * 2 - 1,
-      1 - ((event.clientY - box.top) / box.height) * 2,
-    ), this.camera);
-    const hit = ray.ray.intersectSphere(new THREE.Sphere(new THREE.Vector3(), 1), new THREE.Vector3());
-    if (!hit) return;
-    const p = this.world.worldToLocal(hit).normalize();
-    this.onPick([p.z, p.x, p.y]);
-  };
 
   /** Moves the arrow along `path` (physics coordinates); the last point is where it stays. */
   show(path: readonly Vec3[], { trail = true } = {}) {
@@ -333,8 +269,8 @@ export class ThreeSphere {
 
   private pointAt(to: THREE.Vector3) {
     const length = to.length();
-    this.arrow.visible = !this.hidden && length > 1e-6;
-    if (length <= 1e-6) return;
+    this.arrow.visible = length > 1e-6;
+    if (!this.arrow.visible) return;
     this.arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().normalize());
     this.arrow.scale.setScalar(length);
   }

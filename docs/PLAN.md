@@ -3,8 +3,8 @@
 Read this first in every session. Update "Status" and the checkboxes when something changes. No dates: we work when we have time.
 
 ## Status
-- **Phase:** stage 1 in progress. Simulator, 3D sphere and the three missions exist (`npm run dev`). Not yet tried by a new person or on a real phone.
-- **Next:** "Challenge a friend" link, "Stuck?" panel, Qiskit line; then the look and motion pass.
+- **Phase:** stage 1, new shape (team decision): topic list, and each topic is lesson, textbook tasks, challenge. The sphere is optional in tasks. The "Measurement" and "Gates" topics exist (`src/course/`); the earlier three missions were removed (last present in commit `1f62fd3`).
+- **Next:** the team sends changes after trying both topics. Do not add more topics before that.
 
 ## Mission
 Help people picture quantum programming in their heads, and make it interesting and beautiful enough that they stay.
@@ -14,7 +14,7 @@ Help people picture quantum programming in their heads, and make it interesting 
 **Possible second pain, not shown:** "I'm stuck and alone." Only anecdotes support loneliness. Communities exist, mostly in English; we found no data on Ukrainian students ([research/06](research/06-pain.md)). The MVP only points to them.
 
 ## Principles
-1. Predict first, then watch, then explain.
+1. Teach first; then tasks, where the player answers before seeing.
 2. The player should end up able to imagine it without the screen (blind mode).
 3. Every explanation: intuition, precise, math. Simple is fine, wrong is not.
 4. Lead people to real people; do not build an empty forum.
@@ -28,19 +28,20 @@ Each stage ends with something that works.
 - [x] Simulator with tests
 - [x] 3D sphere: large, grab and rotate
 - [ ] English and Ukrainian from the start: English written first, Ukrainian alongside, both physics-checked
-- [x] Mission: arrow height sets the chances
-- [x] Mission: gates X and H, with blind mode (guess, then reveal)
-- [x] Mission: same percentages, different state (relative phase)
+- [x] Sample topic "Measurement" (`src/course/`)
+- [ ] The team approves the sample
+- [x] Gates topic
+- [ ] Topics: qubit, Bloch sphere, phase. Tasks only from openly licensed textbooks, credited (see research/08); check each licence and solution
 - [ ] The matching Qiskit line under each experiment, read-only
 - [ ] "Challenge a friend": a link with the answer hidden
-- [ ] "Stuck?" panel: in-game hint, then outside places to ask
+- [x] "Stuck?" panel: outside places to ask (no in-game hints, team decision)
 - [ ] Look and motion pass (below)
 - [ ] Three people try it
 - [ ] README, AI-use disclosure, licence, demo video, submission
 
-The three missions are shortened from the [drafts](levels/01-first-missions.md). Content is data in `src/missions/`; correct answers are computed by the simulator. A miss moves to another variant (this replaced the drafts' "two in a row" rule). Retries are unlimited, so ticks show practice, not proof: any future ranking needs its own check. The Ukrainian texts still need a read by a team member.
+Answers are computed by the simulator and tested against the textbook's published results. The Ukrainian texts need a read by a team member.
 
-**Done when:** a new person finishes all 3 missions without help, on a modest laptop and a phone.
+**Done when:** a new person finishes the Measurement topic without help, on a modest laptop and a phone.
 
 **Look and motion:** opens straight on a question, no menu; your ghost guess stays while the real arrow swings to its place with a trail; 100 shots fall into two piles; dark theme with one accent colour; one line of story per mission; calmer motion for those who ask for it.
 

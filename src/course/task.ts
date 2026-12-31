@@ -1,0 +1,101 @@
+// Shared by all topics. Answers of numeric tasks are never typed in: they are computed.
+import { probabilityOfZero, type Gate, type State } from "../sim/qubit";
+import { chanceOfFinalZero, type Instruction } from "./circuit";
+
+export type Text = { en: string; uk: string };
+
+/** A state with real amplitudes a|0> + b|1>. */
+export const real = (a: number, b: number): State => [[a, 0], [b, 0]];
+
+export const SOURCE = {
+  book: "QWorld Bronze-Qiskit",
+  url: "https://gitlab.com/qworld/bronze-qiskit",
+  licence: "CC BY 4.0",
+  licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+};
+
+export type LessonStep = {
+  title: Text;
+  body: Text;
+  states: { label: string; state: State }[];
+  /** A slider that turns the state instead of fixed choices. */
+  turn?: true;
+  /** Buttons that apply gates. */
+  gates?: readonly (Gate["name"] & ("x" | "z" | "h"))[];
+};
+
+/** Something to watch on the sphere for a multiple-choice task. */
+export type Demo = { label: Text; start: State; circuit: readonly Gate[] };
+
+export type Task = {
+  id: string;
+  /** Where it is in the book, e.g. "One Qubit, task 1". */
+  from: string;
+  ask: Text;
+  solution: Text;
+} & (
+  | { kind: "percent"; state: State; outcome: 0 | 1; amplitude?: number }
+  | {
+      kind: "count"; start: State; circuit: readonly Instruction[]; outcome: 0 | 1; shots: number;
+      /** A recognisable slip with its own hint. */
+      slip?: { answer: number; verdict: "forgot-stopped" };
+    }
+  | { kind: "choice"; options: readonly Text[]; correct: number; demos: readonly Demo[] }
+);
+
+export type Topic = {
+  id: "measurement" | "gates";
+  title: "topicMeasurement" | "topicGates";
+  about: "aboutMeasurement" | "aboutGates";
+  lesson: readonly LessonStep[];
+  practice: readonly Task[];
+  challenge: Task;
+};
+
+export function expected(task: Exclude<Task, { kind: "choice" }>) {
+  if (task.kind === "percent") {
+    const zero = probabilityOfZero(task.state);
+    return 100 * (task.outcome === 0 ? zero : 1 - zero);
+  }
+  const zero = chanceOfFinalZero(task.start, task.circuit);
+  return task.shots * (task.outcome === 0 ? zero : 1 - zero);
+}
+
+/** Accepts "36", "36%", "33,3" and fractions such as "9/25"; for counts also "1,000" and "1 000". */
+export function parseAnswer(text: string, kind: "percent" | "count"): number | null {
+  const number = (s: string) => Number(s.replace(",", "."));
+  if (kind === "count") {
+    const whole = /^\s*(\d{1,3}(?:[ ,]\d{3})+|\d+)\s*$/.exec(text);
+    return whole ? Number(whole[1]!.replace(/[ ,]/g, "")) : null;
+  }
+  const match = /^\s*(\d+(?:[.,]\d+)?)\s*(?:(%)|\/\s*(\d+(?:[.,]\d+)?))?\s*$/.exec(text);
+  if (!match) return null;
+  const [, top, , bottom] = match;
+  if (bottom === undefined) return number(top!);
+  return number(bottom) === 0 ? null : (100 * number(top!)) / number(bottom);
+}
+
+export type Verdict = "right" | "amplitude" | "other-outcome" | "not-percent" | "forgot-stopped" | "wrong";
+
+export function judge(task: Task, answer: number, withPercentSign = false): Verdict {
+  // For a choice the answer is the index of the option.
+  if (task.kind === "choice") return answer === task.correct ? "right" : "wrong";
+  const want = expected(task);
+  // The margin keeps both edges of a tolerance equal despite rounding in the computed value.
+  const near = (value: number, gap: number) => Math.abs(answer - value) <= gap + 1e-9;
+  if (task.kind === "percent") {
+    if (near(want, 0.5)) return "right";
+    if (answer <= 1 && !withPercentSign) return "not-percent";
+    if (near(100 * Math.abs(task.amplitude ?? 0), 1)) return "amplitude";
+    return near(100 - want, 0.5) ? "other-outcome" : "wrong";
+  }
+  // A certain result has to be exact; a random one may be rounded a little.
+  const certain = near(want, 1e-6) ? answer === Math.round(want) : Math.abs(want - task.shots) < 1e-6 && answer === task.shots;
+  if (certain) return "right";
+  const random = want > 1e-6 && want < task.shots - 1e-6;
+  // "About how many": within one run in a hundred.
+  if (random && near(want, task.shots / 100)) return "right";
+  if (task.slip && near(task.slip.answer, 2)) return task.slip.verdict;
+  return near(task.shots - want, 2) ? "other-outcome" : "wrong";
+}
+
