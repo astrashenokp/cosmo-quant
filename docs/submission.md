@@ -1,0 +1,58 @@
+# Submission drafts
+
+Requirements: [hackathon.md](hackathon.md). Everything in [brackets] is for the team to fill in. Say only what you have seen yourselves.
+
+## Devpost text
+
+**Name:** [not decided]
+**Division:** [College+?] · **Country:** [ ]
+
+**Problem.** You can learn that Z flips a sign and still not see what that does to a qubit. We think beginners get stuck here; this is our hypothesis, not a proven fact. Small studies, mostly of US students, report trouble with qubit states, phase and measurement, but we found none that tested our audience or our app.
+
+**Who it is for.** First and second year students and curious beginners, in English or Ukrainian.
+
+**What we built.** A website where each topic has a short lesson you can play with, textbook tasks and one challenge. Answer first, then use the 3D Bloch sphere to check: step through a circuit, compare choices or run 100 shots. Lesson steps show Qiskit code for their state and gates, and numeric tasks show the full experiment once answered. A link challenges a friend with the answer hidden, and "Stuck?" lists places to ask people.
+
+**What works now.** Two topics (Measurement, Gates) and a free lab for one qubit. No accounts and no server.
+
+**Built with.** TypeScript, Preact, Three.js, Vite, Vitest. Tasks adapted from QWorld Bronze-Qiskit (CC BY 4.0).
+
+**How we checked it.** Numeric answers are computed by our simulator; multiple-choice keys are written by hand and checked against it in tests. Where the textbook prints a result, ours matches. The Qiskit programs for the numeric tasks were run in Qiskit 2.6.3 and gave the expected frequencies. [Number of people who tried it, what happened, and one thing you changed because of it.]
+
+**What we learned.** [In your own words.]
+
+**Prior work.** [Say "none" if so.] The practice tasks are adapted from an open textbook; everything else was built by the team with AI help during the event. [Confirm.]
+
+**AI use.** We used Claude Code (Anthropic). It wrote most of the research notes, design documents, code, tests and lesson texts, and ran automated checks with several AI agents. The team chose the problem and the direction, asked for changes, and [say what you reviewed and changed yourselves].
+
+**Team.** [names and roles]
+
+## Video script (about 2.5 minutes)
+
+The rules require stating the division first. Record the published site in a fresh private window, so no task is already solved.
+
+| Time | Show | Say |
+|---|---|---|
+| 0:00 | Free lab: H, Z, H, "100 shots" (all 1). "Back to \|0⟩", H, H, "100 shots" (all 0) | "[Division]. Two quantum programs. One has an extra gate, Z, which on its own changes no odds. Without it you always get 0. With it, always 1. Can you picture why?" |
+| 0:20 | Topic list | "We are [team]. Students learn these gates on paper and often cannot see them. We built a place to practise seeing them." |
+| 0:35 | Gates, "Z flips a sign": press Z | "Z keeps the chances of 0 and 1 the same, yet here the arrow swings to the other side. The next H turns that difference into 1 instead of 0." |
+| 0:55 | Gates, practice task 3: type 500, "Check"; switch on "Show on the sphere"; "Do the next step" four times; type 1000, "Check" | "First you answer. Then you follow each step and see where the arrow really ends." |
+| 1:35 | Open "The same in Qiskit"; "Challenge a friend", open the link in another private window; switch to Ukrainian | "The same experiment in Qiskit. A link that hides the answer. And it all works in Ukrainian." |
+| 1:55 | "Stuck?" panel | "When you are stuck, it lists places where you can ask people." |
+| 2:05 | [A diagram or the code, shown by a team member] | "How it works: our own one-qubit simulator computes the answers, Three.js draws the sphere, there is no server. [What we learned.]" |
+| 2:25 | The two piles again | "The code and lesson texts were mostly written with AI, and our README says so. Predict first, then look." |
+
+Before recording: [each team member can explain their part of the code].
+
+## Before submitting
+
+- [ ] Public GitHub repository; decide about the personal email addresses already in the commit history
+- [ ] Keep committing as you work: judges read the commit history
+- [ ] Watch the event Discord for final submission details; submit on Devpost before the deadline
+- [ ] Workshop attendance form, if any workshop counts (+3)
+- [ ] Site published, link in the README
+- [ ] Video uploaded, link in the README
+- [ ] Ukrainian texts read by a team member
+- [ ] Stack Exchange age rule checked by hand
+- [ ] Three people tried it
+- [ ] Devpost page and Discord

@@ -39,7 +39,7 @@ Each stage ends with something that works.
 - [ ] Three people try it
 - [ ] README, AI-use disclosure, licence, demo video, submission
 
-Answers are computed by the simulator and tested against the textbook's published results. The Ukrainian texts need a read by a team member.
+Numeric answers are computed by the simulator; multiple-choice keys are written by hand and checked against it. Where the textbook prints a result, ours matches. The Ukrainian texts need a read by a team member.
 
 **Done when:** a new person finishes the Measurement topic without help, on a modest laptop and a phone.
 
@@ -48,7 +48,7 @@ Answers are computed by the simulator and tested against the textbook's publishe
 ### 2. The full one-qubit journey
 - [ ] All six drafted missions
 - [ ] Finale: BB84, "catch the spy"
-- [ ] Flat (SVG) view for computers without WebGL
+- [x] Flat (SVG) view for computers without WebGL (`src/ui/FlatSphere.tsx`)
 
 ### 3. Quantum programming
 - [ ] Circuit view and editor

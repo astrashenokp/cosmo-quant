@@ -3,6 +3,7 @@ import { TOPICS, parseSolved } from "../course";
 import { parseTaskLink, type Target } from "../course/share";
 import type { Topic } from "../course/task";
 import type { ThreeSphere } from "../render/ThreeSphere";
+import { FlatSphere } from "./FlatSphere";
 import { Lab } from "./Lab";
 import { TopicPage, type Place } from "./TopicPage";
 import type { Scene } from "./scene";
@@ -45,6 +46,7 @@ export function App() {
   const [noWebgl, setNoWebgl] = useState(false);
   const [ready, setReady] = useState(false);
   const [lost, setLost] = useState(false);
+  const flat = noWebgl || lost;
   const host = useRef<HTMLDivElement>(null);
   const sphere = useRef<ThreeSphere | null>(null);
   // The topic list has no sphere; tasks show it only when asked, without moving the text.
@@ -128,10 +130,10 @@ export function App() {
 
       <main class={layout}>
         <section class="stage">
-          <div class="canvas" ref={host} />
+          <div class={flat ? "canvas gone" : "canvas"} ref={host} />
           <p class="sphere-off">{t(lang, "sphereOff")}</p>
-          {noWebgl || lost ? (
-            <p class="fallback">{t(lang, "noWebgl")}</p>
+          {flat ? (
+            <FlatSphere lang={lang} scene={scene} />
           ) : (
             <button class="reset-view" onClick={() => sphere.current?.resetView()}>{t(lang, "resetView")}</button>
           )}

@@ -10,7 +10,7 @@ const value = (id: string) => expected(task(id) as Exclude<Task, { kind: "choice
 const close = (a: State, b: State) => a.flat().forEach((n, i) => expect(n).toBeCloseTo(b.flat()[i]!, 9));
 
 describe("textbook answers", () => {
-  // The book's published results for these tasks.
+  // Worked out by hand; where the book prints a result, it is the same.
   it.each([
     ["minus-both", 36], ["minus-one", 64], ["roots", 100 / 3], ["twice", 1000],
     ["peek-zero", 250], ["peek-one", 750], ["three-rounds", 125],
