@@ -2,7 +2,7 @@
 
 **Read `docs/PLAN.md` first, every session, and keep it up to date.**
 
-Learning tool that helps people picture quantum programming; MVP is one qubit. Docs stage: no code yet. Name not final ("QubitQuest" is taken). Free tools only; security matters; the user does all commits.
+Learning tool that helps people picture quantum programming; MVP is one qubit. Stage 1 in progress: `npm test`, `npm run build`. Name not final ("QubitQuest" is taken). Free tools only; security matters; the user does all commits.
 
 - Materials: `docs/`; our research: `docs/research/` (start with `00-summary.md`).
 - Notes marked as AI-compiled are not verified. Check the original before citing (`docs/download.py` fetches PDFs into `docs/originals/`).

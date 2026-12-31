@@ -1,0 +1,51 @@
+:root { --bg: #05060f; --panel: #0e1124; --edge: #252b52; --text: #e8ecff; --dim: #9aa3cf; --accent: #59e0ff; }
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; }
+body { background: radial-gradient(ellipse at 40% 40%, #151a3d, var(--bg) 65%) fixed var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+#app { display: flex; flex-direction: column; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1.25rem; }
+h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.02em; }
+header p { margin: 0; color: var(--dim); }
+h2 { margin: 0 0 0.5rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+.stage { position: relative; min-height: 0; }
+.canvas { position: absolute; inset: 0; overflow: hidden; }
+.canvas canvas { display: block; touch-action: none; cursor: grab; }
+.canvas canvas:active { cursor: grabbing; }
+.reset-view { position: absolute; left: 1.25rem; bottom: 1rem; }
+.fallback { position: absolute; inset: 40% 2rem auto; text-align: center; color: var(--dim); }
+aside { overflow-y: auto; padding: 0 1.25rem 1.25rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+aside > section { position: relative; flex: none; background: color-mix(in srgb, var(--panel) 85%, transparent); border: 1px solid var(--edge); border-radius: 12px; padding: 0.75rem; }
+aside p { margin: 0.25rem 0; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gate { flex: 1; min-width: 44px; min-height: 44px; font-weight: 700; }
+.big { font-size: 1.4rem; }
+.note { color: var(--accent); animation: flash 0.6s ease-out; }
+@keyframes flash { from { color: #fff; text-shadow: 0 0 10px var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .note { animation: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+header h1 { background: linear-gradient(90deg, #fff, var(--accent)); background-clip: text; color: transparent; }
+.help { color: var(--dim); font-size: 0.85rem; }
+.bar { display: grid; grid-template-columns: 1ch 1fr 3ch; gap: 0.5rem; align-items: center; }
+progress { width: 100%; height: 10px; accent-color: var(--accent); }
+.dial { margin: 0; flex: 1; text-align: center; font-size: 0.85rem; color: var(--dim); }
+.dial svg { width: 68px; height: 68px; }
+.dial-ring { fill: none; stroke: var(--edge); }
+.dial-fill { fill: color-mix(in srgb, var(--accent) 18%, transparent); stroke: var(--accent); }
+.dial-hand { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+label { display: block; margin-top: 0.5rem; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+@media (max-width: 800px) {
+  html, body, #app { height: auto; }
+  header { flex-wrap: wrap; }
+  main { display: block; }
+  .stage { height: 48vh; }
+  aside { padding: 0 1rem 1rem; overflow: visible; }
+}
+/* On phones a vertical swipe on the sphere still scrolls the page. Overrides OrbitControls' inline style. */
+@media (max-width: 800px) and (pointer: coarse) {
+  .canvas canvas { touch-action: pan-y !important; }
+}

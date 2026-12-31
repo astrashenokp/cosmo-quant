@@ -3,8 +3,8 @@
 Read this first in every session. Update "Status" and the checkboxes when something changes. No dates: we work when we have time.
 
 ## Status
-- **Phase:** documents only. No code yet.
-- **Next:** the team answers "Decisions" below, then stage 1 starts.
+- **Phase:** stage 1 in progress. Simulator and 3D sphere exist (`npm run dev`); no missions yet.
+- **Next:** the three missions.
 
 ## Mission
 Help people picture quantum programming in their heads, and make it interesting and beautiful enough that they stay.
@@ -25,8 +25,8 @@ Help people picture quantum programming in their heads, and make it interesting 
 Each stage ends with something that works.
 
 ### 1. MVP: one qubit
-- [ ] Simulator with tests
-- [ ] 3D sphere: large, grab and rotate
+- [x] Simulator with tests
+- [x] 3D sphere: large, grab and rotate
 - [ ] English and Ukrainian from the start: English written first, Ukrainian alongside, both physics-checked
 - [ ] Mission: arrow height sets the chances
 - [ ] Mission: gates X and H, with blind mode (guess, then reveal)
