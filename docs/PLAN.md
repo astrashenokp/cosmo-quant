@@ -3,8 +3,8 @@
 Read this first in every session. Update "Status" and the checkboxes when something changes. No dates: we work when we have time.
 
 ## Status
-- **Phase:** stage 1 in progress. Simulator and 3D sphere exist (`npm run dev`); no missions yet.
-- **Next:** the three missions.
+- **Phase:** stage 1 in progress. Simulator, 3D sphere and the three missions exist (`npm run dev`). Not yet tried by a new person or on a real phone.
+- **Next:** "Challenge a friend" link, "Stuck?" panel, Qiskit line; then the look and motion pass.
 
 ## Mission
 Help people picture quantum programming in their heads, and make it interesting and beautiful enough that they stay.
@@ -28,9 +28,9 @@ Each stage ends with something that works.
 - [x] Simulator with tests
 - [x] 3D sphere: large, grab and rotate
 - [ ] English and Ukrainian from the start: English written first, Ukrainian alongside, both physics-checked
-- [ ] Mission: arrow height sets the chances
-- [ ] Mission: gates X and H, with blind mode (guess, then reveal)
-- [ ] Mission: same percentages, different state (relative phase)
+- [x] Mission: arrow height sets the chances
+- [x] Mission: gates X and H, with blind mode (guess, then reveal)
+- [x] Mission: same percentages, different state (relative phase)
 - [ ] The matching Qiskit line under each experiment, read-only
 - [ ] "Challenge a friend": a link with the answer hidden
 - [ ] "Stuck?" panel: in-game hint, then outside places to ask
@@ -38,7 +38,7 @@ Each stage ends with something that works.
 - [ ] Three people try it
 - [ ] README, AI-use disclosure, licence, demo video, submission
 
-The three missions are shortened from the [drafts](levels/01-first-missions.md) (Ukrainian); the new versions need translating and a physics check.
+The three missions are shortened from the [drafts](levels/01-first-missions.md). Content is data in `src/missions/`; correct answers are computed by the simulator. A miss moves to another variant (this replaced the drafts' "two in a row" rule). Retries are unlimited, so ticks show practice, not proof: any future ranking needs its own check. The Ukrainian texts still need a read by a team member.
 
 **Done when:** a new person finishes all 3 missions without help, on a modest laptop and a phone.
 

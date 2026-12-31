@@ -1,9 +1,9 @@
 const en = {
   title: "Qubit lab",
-  tagline: "Turn it. Apply a gate. Watch where it goes.",
+  tagline: "Predict it. Watch it. Picture it.",
   sphere: "3D qubit sphere. Drag or use the arrow keys to turn the view.",
   resetView: "Reset view",
-  noWebgl: "3D is not available right now. The State panel describes the qubit.",
+  noWebgl: "3D is not available right now. The state is described in words next to it.",
   gates: "Gates",
   prepare: "Prepare a state",
   theta: "Tilt from |0⟩ (θ)",
@@ -22,16 +22,45 @@ const en = {
   language: "Українською",
   unmoved: "The arrow did not move: it lies on this gate's axis of rotation.",
   noPhi: "At |0⟩ and |1⟩ there is no φ to choose.",
+  missions: "Missions",
+  freeLab: "Free lab",
+  stepOf: "Question {n} of {total}",
+  hideArrow: "Hide the arrow and apply the gate",
+  placeGuess: "Where is the arrow now? Use the sliders or tap the sphere (a tap picks the near side). The orange arrow is your guess.",
+  lockIn: "That is my prediction",
+  zerosLabel: "Number of zeros out of 100",
+  sameState: "Same state",
+  differentState: "Different states",
+  right: "Correct",
+  notYet: "Not quite",
+  offBy: "Your guess was {off}° away.",
+  exact: "Exact chance of 0: {p}. Here is one run of 100 shots:",
+  intuition: "Intuition",
+  precise: "Precise",
+  math: "Math",
+  nextStep: "Next question",
+  nextMission: "Next mission",
+  startAgain: "Back to the first mission",
+  tryAgain: "Try again",
+  start: "Start: {state}.",
+  rodX: "Rod: the |+⟩–|−⟩ axis.",
+  rodH: "Rod: halfway between |0⟩ and |+⟩.",
+  rodZ: "Rod: the |0⟩–|1⟩ axis.",
+  before: "Before the gate",
+  after: "After the gate",
+  missionName: "Mission {n}: {title}",
+  completed: "completed",
+  allDone: "All three missions done. You can now picture a turn and see phase. Try your own in the free lab.",
 };
 
 type Key = keyof typeof en;
 
 const uk: Record<Key, string> = {
   title: "Лабораторія кубіта",
-  tagline: "Поверни. Застосуй вентиль. Дивись, куди піде стрілка.",
+  tagline: "Передбач. Подивись. Уяви.",
   sphere: "3D-сфера кубіта. Тягни мишею або стрілками клавіатури, щоб повернути вигляд.",
   resetView: "Скинути вигляд",
-  noWebgl: "3D зараз недоступне. Стан кубіта описано в панелі «Стан».",
+  noWebgl: "3D зараз недоступне. Стан описано словами поруч.",
   gates: "Вентилі",
   prepare: "Приготувати стан",
   theta: "Нахил від |0⟩ (θ)",
@@ -50,10 +79,41 @@ const uk: Record<Key, string> = {
   language: "In English",
   unmoved: "Стрілка не зрушила: вона лежить на осі повороту цього вентиля.",
   noPhi: "У |0⟩ та |1⟩ кута φ немає.",
+  missions: "Місії",
+  freeLab: "Вільна лабораторія",
+  stepOf: "Питання {n} з {total}",
+  hideArrow: "Сховати стрілку й застосувати вентиль",
+  placeGuess: "Де тепер стрілка? Рухай повзунки або торкнись сфери (дотик обирає ближній бік). Помаранчева стрілка це твій прогноз.",
+  lockIn: "Це мій прогноз",
+  zerosLabel: "Кількість нулів зі 100",
+  sameState: "Той самий стан",
+  differentState: "Різні стани",
+  right: "Правильно",
+  notYet: "Ще ні",
+  offBy: "Промах: {off}°.",
+  exact: "Точна ймовірність 0: {p}. Ось одна серія зі 100 запусків:",
+  intuition: "Інтуїція",
+  precise: "Точно",
+  math: "Математика",
+  nextStep: "Наступне питання",
+  nextMission: "Наступна місія",
+  startAgain: "Назад до першої місії",
+  tryAgain: "Спробувати ще раз",
+  start: "Початок: {state}.",
+  rodX: "Стрижень: вісь |+⟩–|−⟩.",
+  rodH: "Стрижень: посередині між |0⟩ та |+⟩.",
+  rodZ: "Стрижень: вісь |0⟩–|1⟩.",
+  before: "До вентиля",
+  after: "Після вентиля",
+  missionName: "Місія {n}: {title}",
+  completed: "виконано",
+  allDone: "Усі три місії пройдено. Тепер ти уявляєш повороти й бачиш фазу. Спробуй своє у вільній лабораторії.",
 };
 
 export const strings = { en, uk };
 export type Lang = keyof typeof strings;
 
-export const t = (lang: Lang, key: Key, values: Record<string, string | number> = {}) =>
-  strings[lang][key].replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ""));
+export const fill = (text: string, values: Record<string, string | number> = {}) =>
+  text.replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? `{${name}}`));
+
+export const t = (lang: Lang, key: Key, values: Record<string, string | number> = {}) => fill(strings[lang][key], values);
