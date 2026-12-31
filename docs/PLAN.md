@@ -32,7 +32,7 @@ Each stage ends with something that works.
 - [ ] The team approves the sample
 - [x] Gates topic
 - [ ] Topics: qubit, Bloch sphere, phase. Tasks only from openly licensed textbooks, credited (see research/08); check each licence and solution
-- [ ] The matching Qiskit line under each experiment, read-only
+- [x] The matching Qiskit code under lessons and solved tasks, read-only
 - [ ] "Challenge a friend": a link with the answer hidden
 - [x] "Stuck?" panel: outside places to ask (no in-game hints, team decision)
 - [ ] Look and motion pass (below)

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { step as runStep, type Run } from "../course/circuit";
+import { toQiskit } from "../course/qiskit";
 import { judge, parseAnswer, type Task, type Verdict } from "../course/task";
 import { apply, bloch, countZeros, path, type Gate, type State, type Vec3 } from "../sim/qubit";
 import { Bars } from "./Bars";
+import { Code } from "./Code";
 import type { Scene } from "./scene";
 import { Stuck } from "./Stuck";
 import { t, type Lang } from "./strings";
@@ -124,6 +126,12 @@ export function TaskCard({ lang, task, visual, show, onSolved }: Props) {
         {open && <p class="explain">{task.solution[lang]}</p>}
       </div>
 
+      {/* Running the code would give the answer away, so it waits for one. */}
+      {task.kind !== "choice" && (verdict === "right" || peeked) && (
+        <Code lang={lang} code={task.kind === "count"
+          ? toQiskit(task.start, task.circuit, task.shots)
+          : toQiskit(task.state, [], 100)} />
+      )}
       <Stuck lang={lang} />
 
       {visual && task.kind === "percent" && (

@@ -1,7 +1,9 @@
 import { useEffect, useState } from "preact/hooks";
+import { toQiskit } from "../course/qiskit";
 import { real, type LessonStep } from "../course/task";
-import { apply, bloch, countZeros, measure, path, probabilityOfZero, type State } from "../sim/qubit";
+import { apply, bloch, countZeros, measure, path, probabilityOfZero, type Gate, type State } from "../sim/qubit";
 import { Bars } from "./Bars";
+import { Code } from "./Code";
 import { percent } from "./format";
 import type { Scene } from "./scene";
 import { t, type Lang } from "./strings";
@@ -20,6 +22,7 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
   const [zeros, setZeros] = useState<number | null>(null);
   // What 100 fresh copies are made of: the prepared state with the gates so far, not a measured one.
   const [source, setSource] = useState(prepared);
+  const [applied, setApplied] = useState<Gate[]>([]);
 
   useEffect(() => show({ path: [bloch(prepared)] }), []);
 
@@ -27,6 +30,7 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
     show({ path: [bloch(next)] });
     setState(next);
     setSource(next);
+    setApplied([]);
     setResult(null);
     setZeros(null);
   };
@@ -66,6 +70,7 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
             show({ path: path(state, { name }), trail: true });
             setState(apply(state, { name }));
             setSource(apply(source, { name }));
+            setApplied([...applied, { name }]);
             setResult(null);
             setZeros(null);
           }}>{name.toUpperCase()}</button>
@@ -81,6 +86,7 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
           <Bars zeros={zeros} shots={100} />
         </>
       )}
+      <Code lang={lang} code={toQiskit(prepared, applied.map((gate) => ({ gate })), 100)} />
     </div>
   );
 }

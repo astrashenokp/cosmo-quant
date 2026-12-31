@@ -22,9 +22,10 @@ npm run preview   # serve the build
 - Phase dials, chance of 0, sliders to prepare any state
 - English and Ukrainian
 - A "Stuck?" panel on every task with outside places to ask
+- The matching Qiskit code under lessons and solved tasks
 - Solved tasks are saved in your browser only
 
-Share and challenge links and the Qiskit view are not built yet.
+Share and challenge links are not built yet.
 
 ## Credits
 [Three.js](https://github.com/mrdoob/three.js) (MIT), [Preact](https://github.com/preactjs/preact) (MIT). Built with Vite (MIT), Vitest (MIT), TypeScript (Apache-2.0).
