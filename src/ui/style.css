@@ -29,8 +29,6 @@ button:hover { border-color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 header h1 { background: linear-gradient(90deg, #fff, var(--accent)); background-clip: text; color: transparent; }
 .help { color: var(--dim); font-size: 0.85rem; }
-.bar { display: grid; grid-template-columns: 1ch 1fr 3ch; gap: 0.5rem; align-items: center; }
-progress { width: 100%; height: 10px; accent-color: var(--accent); }
 .dial { margin: 0; flex: 1; text-align: center; font-size: 0.85rem; color: var(--dim); }
 .dial svg { width: 68px; height: 68px; }
 .dial-ring { fill: none; stroke: var(--edge); }
@@ -46,10 +44,11 @@ button:disabled { opacity: 0.45; cursor: default; }
 nav.row { margin: 0; flex: none; }
 .ask { font-size: 1.05rem; margin-bottom: 0.6rem; }
 .verdict { font-size: 1.2rem; font-weight: 700; }
-.good { color: #6dffb0; }
-.bad { color: #ffc14d; }
+/* One accent colour; a mark, not a second colour, tells right from wrong. */
+.good { color: var(--accent); }
+.good::before { content: "✓ "; }
+.bad::before { content: "✗ "; }
 .explain { min-height: 3em; }
-.depth { margin: 0.6rem 0 0.25rem; }
 @media (max-width: 800px) {
   html, body, #app { height: auto; }
   /* Focused and scrolled-to controls stop below the sticky sphere. */
@@ -122,3 +121,15 @@ fieldset { border: 0; margin: 0; padding: 0; width: 100%; }
 .stuck ul { padding-left: 1.1rem; margin: 0.4rem 0; }
 .stuck li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
 pre { margin: 0.4rem 0 0; padding: 0.6rem; overflow-x: auto; background: var(--bg); border: 1px solid var(--edge); border-radius: 8px; font-size: 0.78rem; }
+.story { margin: 0; color: var(--dim); font-style: italic; flex: none; }
+.share { margin-top: 0.75rem; }
+.link-box { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--edge); border-radius: 8px; padding: 0.4rem; }
+.piles { display: block; width: 100%; max-width: 360px; margin: 0.5rem auto; }
+.piles circle { fill: var(--accent); animation: drop 0.35s ease-in backwards; }
+.piles line { stroke: var(--edge); }
+.piles text { fill: var(--text); font-size: 11px; text-anchor: middle; }
+@keyframes drop { from { transform: translateY(-40px); opacity: 0; } }
+aside > section, .card { animation: rise 0.25s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.card:hover { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+@media (prefers-reduced-motion: reduce) { .piles circle, aside > section, .card { animation: none; } }

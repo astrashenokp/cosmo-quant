@@ -13,8 +13,8 @@ export const PLACES = [
     name: "QWorld Discord",
     url: "https://discord.com/invite/akCvr7U87g",
     note: {
-      en: "A chat of the people who wrote these tasks. 13+, or older where your country requires it.",
-      uk: "Чат спільноти, яка склала ці задачі. Від 13 років або старше, якщо так вимагає твоя країна.",
+      en: "The chat of QWorld, the organisation behind this textbook. 13+, or older where your country requires it.",
+      uk: "Чат QWorld, організації, що створила цей підручник. Від 13 років або старше, якщо так вимагає твоя країна.",
     },
   },
 ] as const;

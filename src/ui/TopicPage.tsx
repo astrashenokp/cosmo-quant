@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "preact/hooks";
 import { SOURCE, type Topic } from "../course/task";
 import { Playground } from "./Playground";
+import { Share } from "./Share";
 import type { Scene } from "./scene";
 import { t, type Lang } from "./strings";
 import { TaskCard } from "./TaskCard";
@@ -16,11 +17,18 @@ type Props = {
   onSolved: (id: string) => void;
   show: (scene: Scene) => void;
   back: () => void;
+  /** The task a friend's link pointed at. */
+  challenged: string | null;
+  /** Changes with every followed link, so the task starts clean. */
+  visit: number;
+  peeked: string[];
+  onPeek: (id: string) => void;
+  nextTopic?: () => void;
 };
 
 const PARTS = ["learn", "practice", "challenge"] as const;
 
-export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show, back }: Props) {
+export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show, back, challenged, visit, peeked, onPeek, nextTopic }: Props) {
   const { part, lesson, task, visual } = place;
   const go = (change: Partial<Place>) => setPlace({ ...place, ...change });
   const { lesson: LESSON, practice: PRACTICE, challenge: CHALLENGE } = topic;
@@ -38,6 +46,7 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
     <>
       <button class="link" onClick={back}>← {t(lang, "topics")}</button>
       <h2>{t(lang, topic.title)}</h2>
+      <p class="story">{t(lang, topic.story)}</p>
       <nav class="row">
         {PARTS.map((p) => (
           <button key={p} class="tab" aria-current={p === part ? "page" : undefined} onClick={() => go({ part: p })}>
@@ -85,16 +94,22 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
               ))}
             </div>
           )}
+          {challenged === current.id && <p class="note">{t(lang, "challenged")}</p>}
           {/* The key gives every task a fresh answer box. */}
-          <TaskCard key={current.id} lang={lang} task={current} visual={visual} show={show} onSolved={() => onSolved(current.id)} />
-          {part === "practice" && solved.includes(current.id) && (
+          <TaskCard key={`${current.id}-${visit}`} lang={lang} task={current} visual={visual} show={show}
+            onSolved={() => onSolved(current.id)} peeked={peeked.includes(current.id)} onPeek={() => onPeek(current.id)} done={solved.includes(current.id)} />
+          {part === "practice" && (solved.includes(current.id) || peeked.includes(current.id)) && (
             <button class="primary" onClick={() => (task + 1 < PRACTICE.length ? go({ task: task + 1 }) : go({ part: "challenge" }))}>
               {t(lang, task + 1 < PRACTICE.length ? "nextTask" : "toChallenge")} →
             </button>
           )}
+          {part === "challenge" && nextTopic && (solved.includes(current.id) || peeked.includes(current.id)) && (
+            <button class="primary" onClick={nextTopic}>{t(lang, "nextTopic")} →</button>
+          )}
+          <Share key={`share-${current.id}`} lang={lang} id={current.id} />
           <p class="help source">
-            {t(lang, "adapted", { from: current.from })} <a href={SOURCE.url} target="_blank" rel="noreferrer">{SOURCE.book}</a>,{" "}
-            <a href={SOURCE.licenceUrl} target="_blank" rel="noreferrer">{SOURCE.licence}</a>.
+            {t(lang, "adapted", { from: current.from })} <a href={SOURCE.url} target="_blank" rel="noreferrer">{SOURCE.book}</a> ({SOURCE.author}),{" "}
+            <a href={SOURCE.licenceUrl} target="_blank" rel="noreferrer">{SOURCE.licence}</a>. <a href="./third-party-licenses.txt" target="_blank" rel="noreferrer">{t(lang, "licences")}</a>
           </p>
         </section>
       )}

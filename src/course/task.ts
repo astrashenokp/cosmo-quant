@@ -9,6 +9,7 @@ export const real = (a: number, b: number): State => [[a, 0], [b, 0]];
 
 export const SOURCE = {
   book: "QWorld Bronze-Qiskit",
+  author: "Abuzer Yakaryilmaz",
   url: "https://gitlab.com/qworld/bronze-qiskit",
   licence: "CC BY 4.0",
   licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
@@ -47,6 +48,7 @@ export type Topic = {
   id: "measurement" | "gates";
   title: "topicMeasurement" | "topicGates";
   about: "aboutMeasurement" | "aboutGates";
+  story: "storyMeasurement" | "storyGates";
   lesson: readonly LessonStep[];
   practice: readonly Task[];
   challenge: Task;

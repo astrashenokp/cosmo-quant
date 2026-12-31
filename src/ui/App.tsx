@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { TOPICS, parseSolved } from "../course";
+import { parseTaskLink, type Target } from "../course/share";
 import type { Topic } from "../course/task";
 import type { ThreeSphere } from "../render/ThreeSphere";
 import { Lab } from "./Lab";
@@ -16,23 +17,30 @@ const savedLang = (): Lang => {
   return navigator.language.startsWith("uk") ? "uk" : "en";
 };
 
-const savedSolved = () => {
+/** A list of known task ids kept in the browser. */
+const savedIds = (key: string) => {
   try {
-    return parseSolved(localStorage.getItem("qubit-lab:solved"));
+    return parseSolved(localStorage.getItem(key));
   } catch {
     return [];
   }
 };
 
+const placeFor = (target: Target): Place => ({ part: target.part, lesson: 0, task: target.task, visual: false });
+
 export function App() {
-  const [solved, setSolved] = useState<string[]>(savedSolved);
+  const [linked] = useState(() => parseTaskLink(location.hash));
+  const [challenged, setChallenged] = useState(linked?.id ?? null);
+  const [visit, setVisit] = useState(0);
+  const [peeked, setPeeked] = useState<string[]>(() => savedIds("qubit-lab:peeked"));
+  const [solved, setSolved] = useState<string[]>(() => savedIds("qubit-lab:solved"));
   // Held here so that visiting the free lab does not lose the reader's place.
-  const [topicId, setTopicId] = useState<Topic["id"]>("measurement");
-  const [places, setPlaces] = useState<Partial<Record<Topic["id"], Place>>>({});
+  const [topicId, setTopicId] = useState<Topic["id"]>(linked?.topic ?? "measurement");
+  const [places, setPlaces] = useState<Partial<Record<Topic["id"], Place>>>(linked ? { [linked.topic]: placeFor(linked) } : {});
   const topic = TOPICS.find((item) => item.id === topicId)!;
   const place = places[topicId] ?? { part: "learn", lesson: 0, task: 0, visual: false };
   const [lang, setLang] = useState<Lang>(savedLang);
-  const [mode, setMode] = useState<"topics" | "topic" | "lab">("topics");
+  const [mode, setMode] = useState<"topics" | "topic" | "lab">(linked ? "topic" : "topics");
   const [scene, setScene] = useState<Scene>({ path: [[0, 0, 1]] });
   const [noWebgl, setNoWebgl] = useState(false);
   const [ready, setReady] = useState(false);
@@ -70,8 +78,29 @@ export function App() {
   useEffect(() => {
     try {
       localStorage.setItem("qubit-lab:solved", JSON.stringify(solved));
+      localStorage.setItem("qubit-lab:peeked", JSON.stringify(peeked));
     } catch { /* storage can be blocked */ }
-  }, [solved]);
+  }, [solved, peeked]);
+
+  // A link opened while the app is already on screen. The fragment is then removed,
+  // so that a reload does not drag the player back to it.
+  useEffect(() => {
+    const follow = () => {
+      const target = parseTaskLink(location.hash);
+      if (target) {
+        setChallenged(target.id);
+        setVisit((n) => n + 1);
+        setTopicId(target.topic);
+        // Keep the reader's lesson step and sphere choice.
+        setPlaces((all) => ({ ...all, [target.topic]: { ...placeFor(target), ...all[target.topic], part: target.part, task: target.task } }));
+        setMode("topic");
+      }
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -112,9 +141,15 @@ export function App() {
           {mode === "topics" && <Topics lang={lang} solved={solved} open={(id) => { setTopicId(id); setMode("topic"); }} />}
           {mode === "topic" && (
             <TopicPage
-              key={topicId} lang={lang} topic={topic} place={place} show={setScene} back={() => setMode("topics")}
+              key={topicId} challenged={challenged} lang={lang} topic={topic} place={place} show={setScene} back={() => setMode("topics")}
               setPlace={(next) => setPlaces({ ...places, [topicId]: next })}
-              solved={solved} onSolved={(id) => solved.includes(id) || setSolved([...solved, id])}
+              solved={solved} visit={visit} peeked={peeked}
+              onSolved={(id) => {
+                if (challenged === id) setChallenged(null);
+                if (!solved.includes(id)) setSolved([...solved, id]);
+              }}
+              onPeek={(id) => peeked.includes(id) || setPeeked([...peeked, id])}
+              nextTopic={topicId === "measurement" ? () => setTopicId("gates") : undefined}
             />
           )}
           {mode === "lab" && <Lab lang={lang} show={setScene} />}

@@ -4,12 +4,10 @@ import { real, type LessonStep } from "../course/task";
 import { apply, bloch, countZeros, measure, path, probabilityOfZero, type Gate, type State } from "../sim/qubit";
 import { Bars } from "./Bars";
 import { Code } from "./Code";
-import { percent } from "./format";
+import { percent, signed } from "./format";
 import type { Scene } from "./scene";
 import { t, type Lang } from "./strings";
 
-// Rounding noise must not print as "−0.00".
-const signed = (x: number) => (Math.abs(x) < 0.005 ? 0 : x).toFixed(2).replace("-", "−");
 const turned = (degrees: number) => real(Math.cos((degrees * Math.PI) / 360), Math.sin((degrees * Math.PI) / 360));
 
 /** The "try it yourself" part of a lesson step. */
@@ -20,6 +18,7 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
   const [state, setState] = useState(prepared);
   const [result, setResult] = useState<{ bit: 0 | 1; n: number } | null>(null);
   const [zeros, setZeros] = useState<number | null>(null);
+  const [drop, setDrop] = useState(0);
   // What 100 fresh copies are made of: the prepared state with the gates so far, not a measured one.
   const [source, setSource] = useState(prepared);
   const [applied, setApplied] = useState<Gate[]>([]);
@@ -55,7 +54,7 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
       )}
       {step.turn && (
         <label>
-          {t(lang, "turnArrow")}
+          {t(lang, "turnArrow")}. {t(lang, "circleAngle", { t: Math.round((Math.atan2(state[1][0], state[0][0]) * 180) / Math.PI) || 0 })}
           <input type="range" min="-180" max="180" value={angle}
             onInput={(e) => { const next = Number(e.currentTarget.value); setAngle(next); prepare(turned(next)); }} />
         </label>
@@ -76,16 +75,19 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
           }}>{name.toUpperCase()}</button>
         ))}
         <button class="primary" onClick={once}>{t(lang, "measure")}</button>
-        <button onClick={() => setZeros(countZeros(source, 100, Math.random))}>{t(lang, "shots")}</button>
+        <button onClick={() => { setZeros(countZeros(source, 100, Math.random)); setDrop(drop + 1); }}>{t(lang, "shots")}</button>
         <button onClick={() => prepare(prepared)}>{t(lang, "prepareAgain")}</button>
       </div>
       <p aria-live="polite" class="note">{result && t(lang, "result", { n: result.n, r: result.bit })}</p>
-      {zeros !== null && (
-        <>
-          <p class="help">{t(lang, "freshCopies")}</p>
-          <Bars zeros={zeros} shots={100} />
-        </>
-      )}
+      <div aria-live="polite">
+        {zeros !== null && (
+          <>
+            <p class="help">{t(lang, "freshCopies")}</p>
+            <p class="sr-only">{t(lang, "shotsResult", { zeros, ones: 100 - zeros })}</p>
+            <Bars key={drop} zeros={zeros} shots={100} />
+          </>
+        )}
+      </div>
       <Code lang={lang} code={toQiskit(prepared, applied.map((gate) => ({ gate })), 100)} />
     </div>
   );

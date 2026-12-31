@@ -8,16 +8,16 @@ const LESSON: readonly LessonStep[] = [
   {
     title: { en: "Two possible answers", uk: "Дві можливі відповіді" },
     body: {
-      en: "When you measure a qubit you get 0 or 1, nothing else. A qubit prepared in |0⟩ always answers 0, one in |1⟩ always answers 1. Try both. In this topic we always ask the same question, 0 or 1; other kinds of measurement exist.",
-      uk: "Коли вимірюєш кубіт, отримуєш 0 або 1 і нічого іншого. Кубіт, приготований у |0⟩, завжди відповідає 0, а в |1⟩ завжди 1. Спробуй обидва. У цій темі ми завжди ставимо те саме запитання, 0 чи 1; бувають і інші вимірювання.",
+      en: "|0⟩ and |1⟩ are names of two qubit states, read “ket zero” and “ket one”. When you measure a qubit you get 0 or 1, nothing else. A qubit prepared in |0⟩ always answers 0, one in |1⟩ always answers 1. Try both. In this topic we always ask the same question, 0 or 1; other kinds of measurement exist.",
+      uk: "|0⟩ та |1⟩ це назви двох станів кубіта, читають «кет нуль» і «кет один». Коли вимірюєш кубіт, отримуєш 0 або 1 і нічого іншого. Кубіт, приготований у |0⟩, завжди відповідає 0, а в |1⟩ завжди 1. Спробуй обидва. У цій темі ми завжди ставимо те саме запитання, 0 чи 1; бувають і інші вимірювання.",
     },
     states: [{ label: "|0⟩", state: ZERO }, { label: "|1⟩", state: ONE }],
   },
   {
-    title: { en: "In between", uk: "Посередині" },
+    title: { en: "Equal chances", uk: "Порівну" },
     body: {
-      en: "|+⟩ is a state with equal chances of 0 and 1. One measurement still gives just 0 or 1, and you cannot know which in advance. Measure it, prepare it again, measure again. Then try 100 shots.",
-      uk: "|+⟩ це стан, у якому 0 і 1 мають однакові ймовірності. Одне вимірювання все одно дає лише 0 або 1, і наперед не відомо, що саме випаде. Виміряй, приготуй знову, виміряй ще раз. Потім спробуй 100 запусків.",
+      en: "|+⟩ is a state with equal chances of 0 and 1. One measurement still gives just 0 or 1, and you cannot know which in advance. Measure it, prepare it again, measure again. Then try 100 shots. Here + is just the name of the state; the numbers a and b are explained in the next step.",
+      uk: "|+⟩ це стан, у якому 0 і 1 мають однакові ймовірності. Одне вимірювання все одно дає лише 0 або 1, і наперед не відомо, що саме випаде. Виміряй, приготуй знову, виміряй ще раз. Потім спробуй 100 запусків. Знак + тут лише назва стану, а що таке числа a та b, пояснено в наступному кроці.",
     },
     states: [{ label: "|+⟩", state: real(Math.SQRT1_2, Math.SQRT1_2) }],
   },
@@ -49,8 +49,8 @@ const LESSON: readonly LessonStep[] = [
   {
     title: { en: "The H gate", uk: "Вентиль H" },
     body: {
-      en: "A gate changes the state without measuring it. H turns |0⟩ into |+⟩ = (|0⟩ + |1⟩)/√2 and |1⟩ into |−⟩ = (|0⟩ − |1⟩)/√2. On a sum, H acts on each term and the results add up, so terms with opposite signs cancel. That is why H twice brings you back. Try it.",
-      uk: "Вентиль змінює стан без вимірювання. H перетворює |0⟩ на |+⟩ = (|0⟩ + |1⟩)/√2, а |1⟩ на |−⟩ = (|0⟩ − |1⟩)/√2. Якщо стан є сумою, H діє на кожен доданок, а результати додаються, тож доданки з протилежними знаками знищують один одного. Тому два H поспіль повертають назад. Спробуй.",
+      en: "A gate changes the state without measuring it. H turns |0⟩ into |+⟩ = (|0⟩ + |1⟩)/√2 and |1⟩ into |−⟩ = (|0⟩ − |1⟩)/√2. On a sum, H acts on each term and the results add up, so terms with opposite signs cancel. That is why H twice brings you back. (√2 is the number whose square is 2, about 1.41.) Now try: H, measure, H, measure. The second H acts on whatever the measurement left.",
+      uk: "Вентиль змінює стан без вимірювання. H перетворює |0⟩ на |+⟩ = (|0⟩ + |1⟩)/√2, а |1⟩ на |−⟩ = (|0⟩ − |1⟩)/√2. Якщо стан є сумою, H діє на кожен доданок, а результати додаються, тож доданки з протилежними знаками знищують один одного. Тому два H поспіль повертають назад. (√2 це число, квадрат якого дорівнює 2, приблизно 1,41.) Тепер спробуй: H, виміряй, H, виміряй. Другий H діє на те, що залишило вимірювання.",
     },
     states: [{ label: "|0⟩", state: ZERO }, { label: "|1⟩", state: ONE }],
     gates: ["h"],
@@ -140,6 +140,6 @@ const CHALLENGE: Task = {
 };
 
 export const MEASUREMENT: Topic = {
-  id: "measurement", title: "topicMeasurement", about: "aboutMeasurement",
+  id: "measurement", title: "topicMeasurement", about: "aboutMeasurement", story: "storyMeasurement",
   lesson: LESSON, practice: PRACTICE, challenge: CHALLENGE,
 };

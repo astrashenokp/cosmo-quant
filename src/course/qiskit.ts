@@ -19,7 +19,8 @@ export function toQiskit(start: State, circuit: readonly Instruction[], shots: n
   const steps = circuit.includes("measure") ? circuit : [...circuit, "measure" as const];
   const body = steps.flatMap((step) => {
     if (step === "measure") return ["qc.measure(0, 0)"];
-    if (step.onlyIf === undefined) return [gateLine(step.gate)];
+    const note = step.gate.name === "ry" ? ["# ry takes twice the angle on the circle"] : [];
+    if (step.onlyIf === undefined) return [...note, gateLine(step.gate)];
     return [`with qc.if_test((qc.clbits[0], ${step.onlyIf})):`, `    ${gateLine(step.gate)}`];
   });
 

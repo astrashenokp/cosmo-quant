@@ -96,7 +96,7 @@ export function Lab({ lang, show }: { lang: Lang; show: (scene: Scene) => void }
           {note?.kind === "tally" && (
             <>
               <p class="note" key={note.n}>{t(lang, "tally", { zeros: note.zeros, ones: SHOTS - note.zeros, n: note.n })}</p>
-              <Bars zeros={note.zeros} shots={SHOTS} />
+              <Bars key={note.n} zeros={note.zeros} shots={SHOTS} />
             </>
           )}
         </div>

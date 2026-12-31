@@ -14,7 +14,7 @@ const same = (label: string): Text => ({ en: label, uk: label });
 
 const LESSON: readonly LessonStep[] = [
   {
-    title: { en: "X swaps", uk: "X міняє місцями" },
+    title: { en: "X swaps", uk: "X міняє амплітуди місцями" },
     body: {
       en: "A gate changes the state without measuring it. X swaps the two amplitudes: a|0⟩ + b|1⟩ becomes b|0⟩ + a|1⟩. So |0⟩ becomes |1⟩ and back. Watch the arrow turn.",
       uk: "Вентиль змінює стан, не вимірюючи його. X міняє місцями дві амплітуди: a|0⟩ + b|1⟩ стає b|0⟩ + a|1⟩. Тож |0⟩ стає |1⟩ і навпаки. Стеж, як обертається стрілка.",
@@ -43,17 +43,26 @@ const LESSON: readonly LessonStep[] = [
   {
     title: { en: "Order can matter", uk: "Порядок може мати значення" },
     body: {
-      en: "Gates are applied one after another. Start in |0⟩ and press X then H. Prepare again and press H then X. Compare where the arrow ends.",
-      uk: "Вентилі застосовують один за одним. Почни з |0⟩ і натисни X, потім H. Приготуй знову й натисни H, потім X. Порівняй, де опиниться стрілка.",
+      en: "X then H, or H then X: does it matter? Start in |0⟩, try one order, prepare again, try the other. Compare where the arrow ends.",
+      uk: "Спершу X, потім H, чи навпаки: є різниця? Почни з |0⟩, спробуй один порядок, приготуй знову, спробуй другий. Порівняй, де опиниться стрілка.",
     },
     states: [{ label: "|0⟩", state: ZERO }],
     gates: ["x", "h"],
   },
   {
+    title: { en: "Turning", uk: "Поворот" },
+    body: {
+      en: "You can also turn the arrow by any angle. The textbook draws the amplitudes as a point (a, b) on a flat circle: |0⟩ is at 0°, |1⟩ at 90°. Turning |0⟩ by t gives cos t |0⟩ + sin t |1⟩. Move the slider.",
+      uk: "Стрілку також можна повернути на будь-який кут. Підручник зображає амплітуди точкою (a, b) на плоскому колі: |0⟩ це 0°, |1⟩ це 90°. Поворот |0⟩ на кут t дає cos t |0⟩ + sin t |1⟩. Порухай повзунок.",
+    },
+    states: [],
+    turn: true,
+  },
+  {
     title: { en: "Circle and sphere", uk: "Коло і сфера" },
     body: {
-      en: "The textbook draws a qubit with real amplitudes on a flat circle, where |0⟩ and |1⟩ are 90° apart. There X, Z and H are mirror reflections. On this sphere |0⟩ and |1⟩ are 180° apart, and the same gates are half turns around an axis. Turning |0⟩ by t on the circle gives cos t |0⟩ + sin t |1⟩. Opposite points of the circle, (a, b) and (−a, −b), are the same state, so on the sphere they are one point. Turn the arrow, then try each gate.",
-      uk: "Підручник малює кубіт із дійсними амплітудами на плоскому колі, де між |0⟩ і |1⟩ 90°. Там X, Z і H є дзеркальними відображеннями. На цій сфері між |0⟩ і |1⟩ 180°, а ті самі вентилі повертають на 180° навколо осі. Поворот |0⟩ на кут t по колу дає cos t |0⟩ + sin t |1⟩. Протилежні точки кола (a, b) і (−a, −b) це той самий стан, тому на сфері це одна точка. Поверни стрілку й спробуй кожен вентиль.",
+      en: "On the circle X, Z and H are mirrors. The sphere doubles every angle: |0⟩ and |1⟩ are 180° apart, and the same gates are half turns around an axis. Points (a, b) and (−a, −b), opposite on the circle, land on one point here: they are the same state. Turn the arrow, then try each gate.",
+      uk: "На колі X, Z і H є дзеркалами. Сфера подвоює кожен кут: між |0⟩ і |1⟩ вже 180°, а ті самі вентилі повертають на пів оберту навколо осі. Точки (a, b) і (−a, −b), протилежні на колі, тут зливаються в одну: це той самий стан. Поверни стрілку й спробуй кожен вентиль.",
     },
     states: [],
     turn: true,
@@ -101,7 +110,7 @@ const PRACTICE: readonly Task[] = [
     },
     solution: {
       en: "H gives |+⟩, Z turns it into |−⟩, H brings |−⟩ to |1⟩. All 1000. Without Z it would be none.",
-      uk: "H дає |+⟩, Z перетворює його на |−⟩, а H переводить |−⟩ в |1⟩. 1 випаде всі 1000 разів. Без Z вона не випала б жодного разу.",
+      uk: "H дає |+⟩, Z перетворює його на |−⟩, а H переводить |−⟩ в |1⟩. Одиниця випаде всі 1000 разів. Без Z вона не випала б жодного разу.",
     },
   },
   {
@@ -120,10 +129,10 @@ const PRACTICE: readonly Task[] = [
     },
   },
   {
-    id: "m-one", from: "Operations on the Unit Circle, task 2", kind: "choice", correct: 2,
+    id: "m-one", from: "Operations on the Unit Circle, task 2", kind: "choice", correct: 0,
     options: [
-      same("|1⟩"), same("−|0⟩"),
       { en: "|1⟩ or −|0⟩: it depends on M", uk: "|1⟩ або −|0⟩: залежить від M" },
+      same("|1⟩"), same("−|0⟩"),
       { en: "It stays |−⟩", uk: "Лишиться |−⟩" },
     ],
     demos: [
@@ -194,6 +203,6 @@ const CHALLENGE: Task = {
 };
 
 export const GATES: Topic = {
-  id: "gates", title: "topicGates", about: "aboutGates",
+  id: "gates", title: "topicGates", about: "aboutGates", story: "storyGates",
   lesson: LESSON, practice: PRACTICE, challenge: CHALLENGE,
 };
