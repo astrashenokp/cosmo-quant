@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { step as runStep, type Run } from "../course/circuit";
 import { toQiskit } from "../course/qiskit";
-import { judge, parseAnswer, type Task, type Verdict } from "../course/task";
-import { apply, bloch, countZeros, path, type Gate, type State, type Vec3 } from "../sim/qubit";
+import { judge, parseAnswer, type QuizTask, type Verdict } from "../course/task";
+import { ZERO, apply, bloch, countZeros, path, type Gate, type State, type Vec3 } from "../sim/qubit";
 import { Bars } from "./Bars";
 import { Code } from "./Code";
 import { signed } from "./format";
@@ -12,7 +12,7 @@ import { t, type Lang } from "./strings";
 
 type Props = {
   lang: Lang;
-  task: Task;
+  task: QuizTask;
   visual: boolean;
   show: (scene: Scene) => void;
   onSolved: () => void;
@@ -27,7 +27,7 @@ const FEEDBACK = {
   amplitude: "fbAmplitude", "other-outcome": "fbOther", "not-percent": "fbPercent", "forgot-stopped": "fbStopped", wrong: "fbWrong",
 } as const;
 const gateName = (gate: Gate) => gate.name.toUpperCase();
-const startOf = (task: Task) => (task.kind === "percent" ? task.state : task.kind === "count" ? task.start : task.demos[0]!.start);
+const startOf = (task: QuizTask) => (task.kind === "percent" ? task.state : task.kind === "count" ? task.start : task.demos[0]?.start ?? ZERO);
 
 /** One textbook task: answer it on paper or in your head, with the sphere as an optional aid. */
 export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, done }: Props) {
@@ -135,7 +135,9 @@ export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, d
             {t(lang, verdict === "right" ? "right" : "notYet")}
           </p>
         )}
-        {verdict && verdict !== "right" && <p>{t(lang, task.kind === "choice" ? "fbChoice" : FEEDBACK[verdict])}</p>}
+        {verdict && verdict !== "right" && (
+          <p>{t(lang, task.kind !== "choice" ? FEEDBACK[verdict] : task.demos.length ? "fbChoice" : "fbNoDemo")}</p>
+        )}
         {verdict === "right" && peeked && <p class="help">{t(lang, "notCounted")}</p>}
         {open && <p class="explain">{task.solution[lang]}</p>}
       </div>
@@ -162,7 +164,7 @@ export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, d
           </div>
         </>
       )}
-      {visual && task.kind === "choice" && (
+      {visual && task.kind === "choice" && task.demos.length > 0 && (
         <div class="play">
           <p class="help">{t(lang, "watchHelp")}</p>
           <div class="row">

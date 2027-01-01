@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { TOPICS, parseSolved } from "../course";
+import { newGame } from "../course/bb84";
 import { parseTaskLink, type Target } from "../course/share";
-import type { Topic } from "../course/task";
+import { usesSphere, type Topic } from "../course/task";
 import type { ThreeSphere } from "../render/ThreeSphere";
 import { FlatSphere } from "./FlatSphere";
 import { Lab } from "./Lab";
@@ -33,6 +34,7 @@ export function App() {
   const [linked] = useState(() => parseTaskLink(location.hash));
   const [challenged, setChallenged] = useState(linked?.id ?? null);
   const [visit, setVisit] = useState(0);
+  const [game, setGame] = useState(() => newGame(Math.random));
   const [peeked, setPeeked] = useState<string[]>(() => savedIds("qubit-lab:peeked"));
   const [solved, setSolved] = useState<string[]>(() => savedIds("qubit-lab:solved"));
   // Held here so that visiting the free lab does not lose the reader's place.
@@ -49,9 +51,13 @@ export function App() {
   const flat = noWebgl || lost;
   const host = useRef<HTMLDivElement>(null);
   const sphere = useRef<ThreeSphere | null>(null);
-  // The topic list has no sphere; tasks show it only when asked, without moving the text.
-  const layout = mode === "topics" ? "reading"
-    : mode === "topic" && place.part !== "learn" ? (place.visual ? "task" : "task off") : undefined;
+  // The topic list and pages with nothing to draw have no sphere;
+  // tasks show it only when asked, without moving the text.
+  const open = place.part === "learn" ? null : place.part === "challenge" ? topic.challenge : topic.practice[place.task]!;
+  const noSphere = open ? !usesSphere(open) : !!topic.lesson[place.lesson]!.strip;
+  const layout = mode === "topics" || (mode === "topic" && noSphere) ? "reading"
+    : mode === "topic" && open ? (place.visual ? "task" : "task off") : undefined;
+  const next = TOPICS[TOPICS.indexOf(topic) + 1];
 
   useEffect(() => {
     let gone = false;
@@ -145,13 +151,13 @@ export function App() {
             <TopicPage
               key={topicId} challenged={challenged} lang={lang} topic={topic} place={place} show={setScene} back={() => setMode("topics")}
               setPlace={(next) => setPlaces({ ...places, [topicId]: next })}
-              solved={solved} visit={visit} peeked={peeked}
+              solved={solved} visit={visit} peeked={peeked} game={game} setGame={setGame}
               onSolved={(id) => {
                 if (challenged === id) setChallenged(null);
                 if (!solved.includes(id)) setSolved([...solved, id]);
               }}
               onPeek={(id) => peeked.includes(id) || setPeeked([...peeked, id])}
-              nextTopic={topicId === "measurement" ? () => setTopicId("gates") : undefined}
+              nextTopic={next && { title: next.title, open: () => setTopicId(next.id) }}
             />
           )}
           {mode === "lab" && <Lab lang={lang} show={setScene} />}

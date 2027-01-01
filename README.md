@@ -15,15 +15,25 @@ npm run build     # type check and production build into dist/
 npm run preview   # serve the build
 ```
 
+## Publish (repository owner)
+Nothing is published automatically. Read the release checklist in [docs/SECURITY.md](docs/SECURITY.md), section 9, first.
+
+1. Commit and push to `main` first. On the free plan the repository must be public.
+2. On GitHub: Settings, Pages, "Build and deployment", set Source to "GitHub Actions".
+3. Settings, Environments, `github-pages` (create it if it is missing): allow deployments from `main` only.
+4. Actions, "Deploy to GitHub Pages", "Run workflow" on `main`. The run shows the site address.
+5. Settings, Pages: check that "Enforce HTTPS" is on.
+
 ## Works now
 - Topics "Measurement" and "Gates": a short lesson, textbook tasks with an optional 3D view, one challenge each
+- Topic "Catch the spy" (BB84): a lesson, textbook questions and the game "Three nights on the line"
 - Free lab: gates X, Y, Z, H, S, measurement, 100 shots
 - 3D sphere: drag or arrow keys to turn, animated gate rotations with a trail
 - Without WebGL, a flat view instead of the 3D sphere: the state from the side and from above
 - Phase dials, chance of 0, sliders to prepare any state
 - English and Ukrainian
 - A "Stuck?" panel on every task with outside places to ask
-- The matching Qiskit code under lessons and under numeric tasks once answered or the solution is opened
+- The matching Qiskit code under single-qubit lesson steps without a mid-way measurement, and under numeric tasks once answered or the solution is opened
 - "Challenge a friend": a link that opens a task with the answer hidden
 - Solved tasks and opened solutions are remembered in your browser only
 
@@ -33,7 +43,9 @@ Code: [MIT](LICENSE). Lessons, tasks and interface texts: [CC BY 4.0](LICENSE-TE
 ## Credits
 [Three.js](https://github.com/mrdoob/three.js) (MIT), [Preact](https://github.com/preactjs/preact) (MIT). Built with Vite (MIT), Vitest (MIT), TypeScript (Apache-2.0). Licence texts shipped with the site: [public/third-party-licenses.txt](public/third-party-licenses.txt).
 
-Tasks in the topics are adapted and translated from [QWorld Bronze-Qiskit](https://gitlab.com/qworld/bronze-qiskit) by Abuzer Yakaryilmaz, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Tasks in the topics "Measurement" and "Gates" are adapted and translated from [QWorld Bronze-Qiskit](https://gitlab.com/qworld/bronze-qiskit) by Abuzer Yakaryilmaz, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The questions in "Catch the spy" are adapted and translated from section 5.7 of C. Hughes, J. Isaacson, A. Perry, R. F. Sun, J. Turner, [Quantum Computing for the Quantum Curious](https://link.springer.com/book/10.1007/978-3-030-61601-4) (Springer, 2021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: the questions were made multiple-choice and reworded; two now ask only about detection (the book also asks that Eve learns the bit), conditions were added and one question was omitted; the solutions are ours. The game is based on the protocol in sections 5.3 and 5.4 of the same book.
 
 ## AI use
 Research notes, design documents, code, tests and lesson texts were mostly written with Claude Code (Anthropic), including checks by several AI agents. The team chose the problem and direction and asked for changes. Keep this section accurate as the project changes.

@@ -75,7 +75,9 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
           }}>{name.toUpperCase()}</button>
         ))}
         <button class="primary" onClick={once}>{t(lang, "measure")}</button>
-        <button onClick={() => { setZeros(countZeros(source, 100, Math.random)); setDrop(drop + 1); }}>{t(lang, "shots")}</button>
+        {!step.once && (
+          <button onClick={() => { setZeros(countZeros(source, 100, Math.random)); setDrop(drop + 1); }}>{t(lang, "shots")}</button>
+        )}
         <button onClick={() => prepare(prepared)}>{t(lang, "prepareAgain")}</button>
       </div>
       <p aria-live="polite" class="note">{result && t(lang, "result", { n: result.n, r: result.bit })}</p>
@@ -88,7 +90,7 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
           </>
         )}
       </div>
-      <Code lang={lang} code={toQiskit(prepared, applied.map((gate) => ({ gate })), 100)} />
+      {!step.once && <Code lang={lang} code={toQiskit(prepared, applied.map((gate) => ({ gate })), 100)} />}
     </div>
   );
 }

@@ -7,12 +7,22 @@ export type Text = { en: string; uk: string };
 /** A state with real amplitudes a|0> + b|1>. */
 export const real = (a: number, b: number): State => [[a, 0], [b, 0]];
 
-export const SOURCE = {
+const BY = { licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" };
+
+export type Source = { book: string; author: string; url: string; licence: string; licenceUrl: string };
+
+export const QWORLD: Source = {
   book: "QWorld Bronze-Qiskit",
   author: "Abuzer Yakaryilmaz",
   url: "https://gitlab.com/qworld/bronze-qiskit",
-  licence: "CC BY 4.0",
-  licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+  ...BY,
+};
+
+export const QUANTUM_CURIOUS: Source = {
+  book: "Quantum Computing for the Quantum Curious (Springer 2021)",
+  author: "Hughes, Isaacson, Perry, Sun, Turner",
+  url: "https://link.springer.com/book/10.1007/978-3-030-61601-4",
+  ...BY,
 };
 
 export type LessonStep = {
@@ -23,6 +33,10 @@ export type LessonStep = {
   turn?: true;
   /** Buttons that apply gates. */
   gates?: readonly (Gate["name"] & ("x" | "z" | "h"))[];
+  /** The step measures between gates, so "100 shots" and the Qiskit view would show another experiment. */
+  once?: true;
+  /** A strip of qubits sent from Alice to Bob, instead of one qubit. */
+  strip?: "compare" | "check";
 };
 
 /** Something to watch on the sphere for a multiple-choice task. */
@@ -42,19 +56,28 @@ export type Task = {
       slip?: { answer: number; verdict: "forgot-stopped" };
     }
   | { kind: "choice"; options: readonly Text[]; correct: number; demos: readonly Demo[] }
+  /** The game of "Catch the spy"; `solution` is its note on the math. */
+  | { kind: "spy-game" }
 );
 
+/** A task with one answer to check. */
+export type QuizTask = Exclude<Task, { kind: "spy-game" }>;
+
+export const usesSphere = (task: Task) =>
+  task.kind === "percent" || task.kind === "count" || (task.kind === "choice" && task.demos.length > 0);
+
 export type Topic = {
-  id: "measurement" | "gates";
-  title: "topicMeasurement" | "topicGates";
-  about: "aboutMeasurement" | "aboutGates";
-  story: "storyMeasurement" | "storyGates";
+  id: "measurement" | "gates" | "spy";
+  title: "topicMeasurement" | "topicGates" | "topicSpy";
+  about: "aboutMeasurement" | "aboutGates" | "aboutSpy";
+  story: "storyMeasurement" | "storyGates" | "storySpy";
+  source: Source;
   lesson: readonly LessonStep[];
-  practice: readonly Task[];
+  practice: readonly QuizTask[];
   challenge: Task;
 };
 
-export function expected(task: Exclude<Task, { kind: "choice" }>) {
+export function expected(task: Exclude<QuizTask, { kind: "choice" }>) {
   if (task.kind === "percent") {
     const zero = probabilityOfZero(task.state);
     return 100 * (task.outcome === 0 ? zero : 1 - zero);
@@ -79,7 +102,7 @@ export function parseAnswer(text: string, kind: "percent" | "count"): number | n
 
 export type Verdict = "right" | "amplitude" | "other-outcome" | "not-percent" | "forgot-stopped" | "wrong";
 
-export function judge(task: Task, answer: number, withPercentSign = false): Verdict {
+export function judge(task: QuizTask, answer: number, withPercentSign = false): Verdict {
   // For a choice the answer is the index of the option.
   if (task.kind === "choice") return answer === task.correct ? "right" : "wrong";
   const want = expected(task);

@@ -90,10 +90,10 @@ The repository is public and history is permanent.
 
 **Never commit:** keys, tokens, `.env`; others' PDFs, book or course pages, images or fonts without a licence; tester results, interview notes, names, contacts, screenshots showing them; `.claude/settings.local.json`.
 
-- Add a root `.gitignore` (`node_modules/`, `dist/`, `.env*`, `.claude/settings.local.json`). Today only `docs/originals/` is ignored.
+- The root `.gitignore` covers `node_modules/`, `dist/`, `.env*`, `.claude/settings.local.json` and `qubit-quest-docs.zip`; keep it that way.
 - Commit history already shows personal and university email addresses. To hide them in future commits, use GitHub's `noreply` address.
-- `qubit-quest-docs.zip` in the root looks like a duplicate of `docs/`. Remove it: archives cannot be reviewed in a diff.
-- There is no `LICENSE` file yet.
+- `qubit-quest-docs.zip` in the root looks like a duplicate of `docs/`. It is ignored; do not commit it, archives cannot be reviewed in a diff.
+- Licences: `LICENSE` (code) and `LICENSE-TEXTS.md` (texts).
 - If a secret is committed: revoke it first, then clean up. Deleting the file is not enough.
 - AI agents that read web pages can be fed instructions by those pages. A person reads every diff before committing.
 

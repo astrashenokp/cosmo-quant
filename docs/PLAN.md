@@ -3,8 +3,9 @@
 Read this first in every session. Update "Status" and the checkboxes when something changes. No dates: we work when we have time.
 
 ## Status
-- **Phase:** stage 1, new shape (team decision): topic list, and each topic is lesson, textbook tasks, challenge. The sphere is optional in tasks. The "Measurement" and "Gates" topics exist (`src/course/`); the earlier three missions were removed (last present in commit `1f62fd3`).
-- **Next:** the team sends changes after trying both topics. Do not add more topics before that.
+- **Phase:** stage 1, new shape (team decision): topic list, and each topic is lesson, textbook tasks, challenge. The sphere is optional in tasks. The "Measurement", "Gates" and "Catch the spy" topics exist (`src/course/`); the earlier three missions were removed (last present in commit `1f62fd3`).
+- **Next:** the team sends changes after trying the three topics. "Catch the spy" is the third and last; its Ukrainian texts need a read.
+- **Deploy:** prepared, not published. `.github/workflows/deploy.yml` runs by hand only; owner steps are in the README. Lint and end-to-end tests (ARCHITECTURE.md, section 11) do not exist yet.
 
 ## Mission
 Help people picture quantum programming in their heads, and make it interesting and beautiful enough that they stay.
@@ -47,7 +48,7 @@ Numeric answers are computed by the simulator; multiple-choice keys are written 
 
 ### 2. The full one-qubit journey
 - [ ] All six drafted missions
-- [ ] Finale: BB84, "catch the spy"
+- [x] Finale: BB84, "catch the spy" (`src/course/spy.ts`, game logic in `bb84.ts`)
 - [x] Flat (SVG) view for computers without WebGL (`src/ui/FlatSphere.tsx`)
 
 ### 3. Quantum programming

@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { apply, probabilityOfZero, run, type State } from "../sim/qubit";
 import { TOPICS, parseSolved, tasksOf } from "./index";
 import { MEASUREMENT } from "./measurement";
-import { expected, judge, parseAnswer, real, type Task } from "./task";
+import { expected, judge, parseAnswer, real, type QuizTask } from "./task";
 
 const tasks = TOPICS.flatMap(tasksOf);
-const task = (id: string) => tasks.find((t) => t.id === id)!;
-const value = (id: string) => expected(task(id) as Exclude<Task, { kind: "choice" }>);
+const task = (id: string) => tasks.find((t) => t.id === id) as QuizTask;
+const value = (id: string) => expected(task(id) as Exclude<QuizTask, { kind: "choice" }>);
 const close = (a: State, b: State) => a.flat().forEach((n, i) => expect(n).toBeCloseTo(b.flat()[i]!, 9));
 
 describe("textbook answers", () => {

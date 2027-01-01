@@ -3,7 +3,7 @@
 // The book draws a real qubit on a flat circle. An angle there is twice as big on the sphere,
 // so a rotation by t on the circle is the gate ry(2t).
 import { ONE, ZERO, type Gate } from "../sim/qubit";
-import { real, type LessonStep, type Task, type Text, type Topic } from "./task";
+import { QWORLD, real, type LessonStep, type QuizTask, type Task, type Text, type Topic } from "./task";
 
 const x = { name: "x" } as const;
 const z = { name: "z" } as const;
@@ -76,7 +76,7 @@ const EITHER_ZERO: readonly Text[] = [
   { en: "It stays |+⟩", uk: "Лишиться |+⟩" },
 ];
 
-const PRACTICE: readonly Task[] = [
+const PRACTICE: readonly QuizTask[] = [
   {
     id: "x-h", from: "Hadamard Operator, task 1", kind: "count", start: ZERO, outcome: 0, shots: 10000,
     circuit: [{ gate: x }, { gate: h }, "measure"],
@@ -203,6 +203,6 @@ const CHALLENGE: Task = {
 };
 
 export const GATES: Topic = {
-  id: "gates", title: "topicGates", about: "aboutGates", story: "storyGates",
+  id: "gates", title: "topicGates", about: "aboutGates", story: "storyGates", source: QWORLD,
   lesson: LESSON, practice: PRACTICE, challenge: CHALLENGE,
 };

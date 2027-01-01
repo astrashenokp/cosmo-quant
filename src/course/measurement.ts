@@ -2,7 +2,7 @@
 // Tasks are adapted from QWorld Bronze-Qiskit (Abuzer Yakaryilmaz), CC BY 4.0.
 import { ONE, ZERO } from "../sim/qubit";
 import type { Instruction } from "./circuit";
-import { real, type LessonStep, type Task, type Topic } from "./task";
+import { QWORLD, real, type LessonStep, type QuizTask, type Task, type Topic } from "./task";
 
 const LESSON: readonly LessonStep[] = [
   {
@@ -60,7 +60,7 @@ const LESSON: readonly LessonStep[] = [
 const h = { name: "h" } as const;
 const root3 = Math.sqrt(3);
 
-const PRACTICE: readonly Task[] = [
+const PRACTICE: readonly QuizTask[] = [
   {
     id: "minus-both", from: "One Qubit, task 1", kind: "percent", state: real(-3 / 5, -4 / 5), outcome: 0, amplitude: -3 / 5,
     ask: {
@@ -140,6 +140,6 @@ const CHALLENGE: Task = {
 };
 
 export const MEASUREMENT: Topic = {
-  id: "measurement", title: "topicMeasurement", about: "aboutMeasurement", story: "storyMeasurement",
+  id: "measurement", title: "topicMeasurement", about: "aboutMeasurement", story: "storyMeasurement", source: QWORLD,
   lesson: LESSON, practice: PRACTICE, challenge: CHALLENGE,
 };

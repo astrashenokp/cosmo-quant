@@ -2,7 +2,7 @@ import { TOPICS, tasksOf } from "../course";
 import type { Topic } from "../course/task";
 import { t, type Lang } from "./strings";
 
-const SOON = ["topicQubit", "topicSphere", "topicPhase", "topicSpy"] as const;
+const SOON = ["topicQubit", "topicSphere", "topicPhase"] as const;
 
 export function Topics({ lang, solved, open }: { lang: Lang; solved: string[]; open: (id: Topic["id"]) => void }) {
   return (
