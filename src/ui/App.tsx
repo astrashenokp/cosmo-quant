@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { TOPICS, parseSolved } from "../course";
+import { newPilot } from "../course/autopilot";
 import { newGame } from "../course/bb84";
 import { parseTaskLink, type Target } from "../course/share";
 import { usesSphere, type Topic } from "../course/task";
@@ -35,6 +36,7 @@ export function App() {
   const [challenged, setChallenged] = useState(linked?.id ?? null);
   const [visit, setVisit] = useState(0);
   const [game, setGame] = useState(() => newGame(Math.random));
+  const [pilot, setPilot] = useState(newPilot);
   const [peeked, setPeeked] = useState<string[]>(() => savedIds("qubit-lab:peeked"));
   const [solved, setSolved] = useState<string[]>(() => savedIds("qubit-lab:solved"));
   // Held here so that visiting the free lab does not lose the reader's place.
@@ -56,7 +58,7 @@ export function App() {
   const open = place.part === "learn" ? null : place.part === "challenge" ? topic.challenge : topic.practice[place.task]!;
   const noSphere = open ? !usesSphere(open) : !!topic.lesson[place.lesson]!.strip;
   const layout = mode === "topics" || (mode === "topic" && noSphere) ? "reading"
-    : mode === "topic" && open ? (place.visual ? "task" : "task off") : undefined;
+    : mode === "topic" && open ? (place.visual || open.kind === "autopilot" ? "task" : "task off") : undefined;
   const next = TOPICS[TOPICS.indexOf(topic) + 1];
 
   useEffect(() => {
@@ -151,7 +153,7 @@ export function App() {
             <TopicPage
               key={topicId} challenged={challenged} lang={lang} topic={topic} place={place} show={setScene} back={() => setMode("topics")}
               setPlace={(next) => setPlaces({ ...places, [topicId]: next })}
-              solved={solved} visit={visit} peeked={peeked} game={game} setGame={setGame}
+              solved={solved} visit={visit} peeked={peeked} game={game} setGame={setGame} pilot={pilot} setPilot={setPilot}
               onSolved={(id) => {
                 if (challenged === id) setChallenged(null);
                 if (!solved.includes(id)) setSolved([...solved, id]);

@@ -4,7 +4,7 @@ import { real, type LessonStep } from "../course/task";
 import { apply, bloch, countZeros, measure, path, probabilityOfZero, type Gate, type State } from "../sim/qubit";
 import { Bars } from "./Bars";
 import { Code } from "./Code";
-import { percent, signed } from "./format";
+import { amplitude, percent } from "./format";
 import type { Scene } from "./scene";
 import { t, type Lang } from "./strings";
 
@@ -60,7 +60,7 @@ export function Playground({ lang, step, show }: { lang: Lang; step: LessonStep;
         </label>
       )}
       <p class="numbers">
-        a = {signed(state[0][0])}, b = {signed(state[1][0])}<br />
+        a = {amplitude(state[0])}, b = {amplitude(state[1])}<br />
         {t(lang, "chances", { zero: percent(probabilityOfZero(state)), one: percent(1 - probabilityOfZero(state)) })}
       </p>
       <div class="row">

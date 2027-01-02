@@ -72,6 +72,53 @@ describe("multiple-choice keys agree with the simulator", () => {
   });
 });
 
+describe("Gates: exactly the keyed option is true", () => {
+  const choice = (id: string) => task(id) as Extract<QuizTask, { kind: "choice" }>;
+  const same = (a: State, b: State) => a.flat().every((n, i) => Math.abs(n - b.flat()[i]!) < 1e-9);
+  const keyed = (id: string, truths: boolean[]) => {
+    expect(truths).toHaveLength(choice(id).options.length);
+    expect(truths.flatMap((truth, i) => (truth ? [i] : []))).toEqual([choice(id).correct]);
+  };
+  const reached = (id: string) => choice(id).demos.map((d) => run(d.circuit, d.start));
+  const always = (states: State[], want: State) => states.every((s) => same(s, want));
+  const r = Math.SQRT1_2;
+
+  it("m-zero", () => {
+    const states = reached("m-zero");
+    const both = [real(1, 0), real(0, 1)].every((want) => states.some((s) => same(s, want)));
+    keyed("m-zero", [always(states, real(1, 0)), always(states, real(0, 1)), both, always(states, real(r, r))]);
+  });
+
+  it("m-one", () => {
+    const states = reached("m-one");
+    const both = [real(0, 1), real(-1, 0)].every((want) => states.some((s) => same(s, want)));
+    keyed("m-one", [both, always(states, real(0, 1)), always(states, real(-1, 0)), always(states, real(r, -r))]);
+  });
+
+  it("mirror", () => {
+    const mirrors = (name: "x" | "z" | "h") =>
+      [real(1, 0), real(0.6, 0.8)].every((s) => same(apply(s, { name }), real(s[1][0], s[0][0])));
+    const found = [mirrors("x"), mirrors("z"), mirrors("h")];
+    keyed("mirror", [...found, !found.some(Boolean)]);
+  });
+
+  it("reflection-recipe", () => {
+    const ry = (circle: number) => ({ name: "ry" as const, angle: 2 * circle });
+    const z = { name: "z" as const };
+    const recipes = [
+      (t: number) => [z, ry(2 * t)], (t: number) => [ry(2 * t), z],
+      (t: number) => [z, ry(t)], (t: number) => [{ name: "x" as const }, ry(t)],
+    ];
+    keyed("reflection-recipe", recipes.map((recipe) => [10, 37, 80].every((theta) => {
+      const rad = (2 * theta * Math.PI) / 180;
+      return [[1, 0], [0.6, 0.8]].every(([a, b]) => same(
+        run(recipe(theta), real(a!, b!)),
+        real(Math.cos(rad) * a! + Math.sin(rad) * b!, Math.sin(rad) * a! - Math.cos(rad) * b!),
+      ));
+    })));
+  });
+});
+
 describe("answers", () => {
   it.each([["36", 36], ["36%", 36], [" 9/25 ", 36], ["33,3", 33.3]] as const)("reads %s", (text, value) =>
     expect(parseAnswer(text, "percent")).toBeCloseTo(value, 9));

@@ -20,8 +20,8 @@ const LESSON: readonly LessonStep[] = [
   {
     title: { en: "A second way to write a bit", uk: "Другий спосіб записати біт" },
     body: {
-      en: "Alice can also send |+⟩ for 0 and |−⟩ for 1. Press “Measure once” several times, with “Prepare again” in between: 0 or 1 at random, and her bit stays hidden. Now prepare again, press H and only then measure. H turns |+⟩ into |0⟩ and |−⟩ into |1⟩, so the bit can be read.",
-      uk: "Аліса може також надсилати |+⟩ для 0 і |−⟩ для 1. Натисни «Виміряти раз» кілька разів, а між ними «Приготувати знову»: 0 або 1 навмання, а її біт лишається прихованим. А тепер приготуй знову, натисни H і лише потім виміряй. H перетворює |+⟩ на |0⟩, а |−⟩ на |1⟩, тож біт можна прочитати.",
+      en: "Alice can also send |+⟩ for 0 and |−⟩ for 1. Press “Measure once” several times, with “Prepare again” in between: you get 0 or 1 at random, and her bit stays hidden. Now prepare again, press H and only then measure. H turns |+⟩ into |0⟩ and |−⟩ into |1⟩, so the bit can be read.",
+      uk: "Аліса може також надсилати |+⟩ для 0 і |−⟩ для 1. Натисни «Виміряти раз», потім «Приготувати знову», і так кілька разів: щоразу навмання випадає 0 або 1, а біт Аліси лишається прихованим. А тепер приготуй знову, натисни H і лише потім виміряй. H перетворює |+⟩ на |0⟩, а |−⟩ на |1⟩, тож біт можна прочитати.",
     },
     states: [{ label: "0 → |+⟩", state: plus }, { label: "1 → |−⟩", state: minus }],
     gates: ["h"],
@@ -30,7 +30,7 @@ const LESSON: readonly LessonStep[] = [
     title: { en: "Two questions", uk: "Два запитання" },
     body: {
       en: "Bob has two choices. Measuring directly asks “0 or 1?”. Pressing H first asks “+ or −?”. Each of these questions is called a basis. After H, the result 0 means + and 1 means −. If Bob uses the basis Alice used, his answer is certain. If he uses the other one, it is 50/50. Try all four states both ways, preparing again each time.",
-      uk: "У Боба є два варіанти. Виміряти прямо означає спитати «0 чи 1?». Натиснути спершу H означає спитати «+ чи −?». Кожне з цих запитань називають базисом. Після H результат 0 означає +, а 1 означає −. Якщо Боб бере той самий базис, що й Аліса, його відповідь певна. Якщо інший, то 50 на 50. Спробуй усі чотири стани обома способами, щоразу готуючи заново.",
+      uk: "У Боба є два варіанти. Виміряти без H означає спитати «0 чи 1?». Натиснути спершу H означає спитати «+ чи −?». Кожне з цих запитань називають базисом. Після H результат 0 означає +, а 1 означає −. Якщо Боб бере той самий базис, що й Аліса, його відповідь певна. Якщо інший, то 50 на 50. Спробуй усі чотири стани обома способами, щоразу готуючи заново.",
     },
     states: [{ label: "|0⟩", state: ZERO }, { label: "|1⟩", state: ONE }, { label: "|+⟩", state: plus }, { label: "|−⟩", state: minus }],
     gates: ["h"],
@@ -39,7 +39,7 @@ const LESSON: readonly LessonStep[] = [
     title: { en: "Eve listens", uk: "Єва підслуховує" },
     body: {
       en: "Eve grabs the qubit on the way. She does not know the basis, and no device can copy a qubit in an unknown state. To learn something she has to act on this very qubit; the simplest way is to measure it and pass a qubit on. Alice sent 0 as |0⟩. Be Eve with the wrong question: press H, then “Measure once”, then H again. What travels on is |+⟩ or |−⟩. Now be Bob with the right question: press “Measure once”. Press “Prepare again” and repeat: sometimes you get 1, although Alice sent 0. That mismatch is how Eve gets caught.",
-      uk: "Єва перехоплює кубіт дорогою. Базису вона не знає, а жоден пристрій не може скопіювати кубіт у невідомому стані. Щоб щось дізнатися, їй доводиться діяти саме на цей кубіт; найпростіше виміряти його й передати кубіт далі. Аліса надіслала 0 як |0⟩. Будь Євою з неправильним запитанням: натисни H, потім «Виміряти раз», потім знову H. Далі летить |+⟩ або |−⟩. Тепер зіграй за Боба й постав правильне запитання: натисни «Виміряти раз». Натисни «Приготувати знову» й повтори: часом випадає 1, хоча Аліса надсилала 0. За цією розбіжністю Єву й ловлять.",
+      uk: "Єва перехоплює кубіт дорогою. Базису вона не знає, а жоден пристрій не може скопіювати кубіт у невідомому стані. Щоб щось дізнатися, їй доводиться діяти саме на цей кубіт; найпростіше виміряти його й передати кубіт далі. Аліса надіслала 0 як |0⟩. Будь Євою з не тим запитанням: натисни H, потім «Виміряти раз», потім знову H. Далі летить |+⟩ або |−⟩. Тепер зіграй за Боба й постав правильне запитання: натисни «Виміряти раз». Натисни «Приготувати знову» й повтори: часом випадає 1, хоча Аліса надсилала 0. За цією розбіжністю Єву й ловлять.",
     },
     states: [{ label: "|0⟩", state: ZERO }],
     gates: ["h"],
@@ -57,8 +57,8 @@ const LESSON: readonly LessonStep[] = [
   {
     title: { en: "Pay to check", uk: "Перевірка коштує бітів" },
     body: {
-      en: "To check the line, they read some kept bits aloud and then throw them away, because everyone has heard them. In this game the line has no noise, so one mismatch means someone interfered. No mismatch does not prove the line is clean. On this strip Eve is listening: compare the bases, then tap kept bits to check them. If all of them match, she slipped past this time: press “New qubits”. This method is called BB84, after Bennett and Brassard, 1984.",
-      uk: "Щоб перевірити лінію, вони зачитують уголос кілька залишених бітів і потім викидають їх, бо їх почули всі. У цій грі на лінії немає шуму, тому одна розбіжність означає, що хтось втрутився. Відсутність розбіжностей не доводить, що лінія чиста. На цій стрічці Єва підслуховує: порівняй базиси, а потім натискай на залишені біти, щоб їх перевірити. Якщо всі збігаються, цього разу вона проскочила: натисни «Нові кубіти». Цей спосіб називають BB84, за іменами Беннета та Брассара, 1984 рік.",
+      en: "To check the line, Alice and Bob read some kept bits aloud and then throw them away, because everyone has heard them. In this game the line has no noise, so one mismatch means someone interfered. No mismatch does not prove the line is clean. On this strip Eve is listening: compare the bases, then tap kept bits to check them. If all of them match, she slipped past this time: press “New qubits”. This method is called BB84, after Bennett and Brassard, 1984.",
+      uk: "Щоб перевірити лінію, Аліса й Боб зачитують уголос кілька залишених бітів і потім викидають їх, бо їх почули всі. У цій грі на лінії немає шуму, тому одна розбіжність означає, що хтось втрутився. Відсутність розбіжностей не доводить, що лінія чиста. На цій стрічці Єва підслуховує: порівняй базиси, а потім натискай на залишені біти, щоб їх перевірити. Якщо всі збігаються, цього разу вона проскочила: натисни «Нові кубіти». Цей спосіб називають BB84, за іменами Беннета та Брассара, 1984 рік.",
     },
     states: [],
     strip: "check",
@@ -101,7 +101,7 @@ const PRACTICE: readonly QuizTask[] = [
     [same("1/2"), same("1/20"), same("1/40"), same("(1/2)^20")], 3,
     {
       en: "Every bit is a separate coin toss: 1/2 twenty times over, (1/2)^20. That is 1 in 1,048,576.",
-      uk: "Кожен біт це окреме підкидання монетки: двадцять разів по 1/2, тобто (1/2)^20. Це 1 шанс із 1 048 576.",
+      uk: "Кожен біт — це окреме підкидання монетки: двадцять разів по 1/2, тобто (1/2)^20. Це 1 шанс із 1 048 576.",
     }),
   choice("no-error", 5,
     {
@@ -146,7 +146,7 @@ const CHALLENGE: Task = {
   id: "three-nights", from: "5.3 BB84 Quantum Key Distribution and 5.4 Detecting an Eavesdropper", kind: "spy-game",
   ask: {
     en: "You guard the line from Alice to Bob. Each night she sends 48 qubits, and some nights Eve measures every one on the way. Compare bases, then tap kept bits to check them; a checked bit leaves the key. To cry spy you need one mismatch. To call the line clean, check until a spy would slip past less than 5% of the time, and keep at least 8 key bits. The line has no noise. Win three nights in a row.",
-    uk: "Ти охороняєш лінію від Аліси до Боба. Щоночі вона надсилає 48 кубітів, і деякими ночами Єва дорогою вимірює кожен із них. Порівняй базиси, а потім натискай на залишені біти, щоб їх перевірити; перевірений біт вибуває з ключа. Щоб підняти тривогу, потрібна одна розбіжність. Щоб назвати лінію чистою, перевіряй, доки шпигун міг би проскочити рідше ніж у 5% випадків, і залиш щонайменше 8 бітів ключа. На лінії немає шуму. Виграй три ночі поспіль.",
+    uk: "Ти охороняєш лінію від Аліси до Боба. Щоночі вона надсилає 48 кубітів, і деякими ночами Єва дорогою вимірює кожен із них. Порівняй базиси, а потім натискай на залишені біти, щоб їх перевірити; перевірений біт вибуває з ключа. Щоб підняти тривогу, потрібна одна розбіжність. Щоб назвати лінію чистою, перевіряй біти, доки шанс шпигуна проскочити не стане меншим за 5%, і залиш щонайменше 8 бітів ключа. На лінії немає шуму. Виграй три ночі поспіль.",
   },
   solution: {
     en: "On one checked bit, Eve asks the wrong question with chance 1/2, and then Bob gets the wrong bit with chance 1/2: 1/2 × 1/2 = 1/4. So a checked bit looks fine with chance 3/4, and n checked bits all look fine with chance (3/4)^n. These numbers are for a spy who measures every qubit; one who measures only some is harder to notice. Real lines have noise, so a single mismatch proves nothing there. The open talk about bases and bits must be authenticated, or Eve could pose as Bob to Alice and as Alice to Bob.",

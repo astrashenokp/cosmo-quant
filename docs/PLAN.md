@@ -3,9 +3,23 @@
 Read this first in every session. Update "Status" and the checkboxes when something changes. No dates: we work when we have time.
 
 ## Status
-- **Phase:** stage 1, new shape (team decision): topic list, and each topic is lesson, textbook tasks, challenge. The sphere is optional in tasks. The "Measurement", "Gates" and "Catch the spy" topics exist (`src/course/`); the earlier three missions were removed (last present in commit `1f62fd3`).
-- **Next:** the team sends changes after trying the three topics. "Catch the spy" is the third and last; its Ukrainian texts need a read.
+- **Phase:** stage 1, new shape (team decision): topic list, and each topic is lesson, textbook tasks, challenge. The sphere is optional in tasks. The "Measurement", "Gates", "Sphere and phase" and "Catch the spy" topics exist (`src/course/`); the earlier three missions were removed (last present in commit `1f62fd3`).
+- **Next:** the team sends changes after trying the four topics. The Ukrainian texts of "Sphere and phase" and "Catch the spy" need a read.
 - **Deploy:** prepared, not published. `.github/workflows/deploy.yml` runs by hand only; owner steps are in the README. Lint and end-to-end tests (ARCHITECTURE.md, section 11) do not exist yet.
+
+## For judges: the repository (reviewed, not yet done)
+Reader: a hackathon judge with a few minutes who may ask about the code. Goal: sees the app working in under a minute.
+
+- [ ] Publish on GitHub Pages (owner, steps in README); then the live link under the first paragraph
+- [ ] "Try it" link that opens the sphere ready for H H against H Z H
+- [ ] One screenshot under the first paragraph
+- [ ] "How it works": the `src/` folders and one answer traced from click to result
+- [ ] README order: idea, link, picture, try this, five features, how it works, run it; publish steps move to `docs/`
+- [ ] Run it: `git clone` line, `node -v` check, use the live link if Node is old
+- [ ] Team, video and known limits (one qubit; not yet tried with learners), with placeholders
+- [ ] Workflow that runs tests and build on every push (pinned actions, read-only)
+
+Decided against for now: a GIF, enforcing the Node version, an outside second opinion.
 
 ## Mission
 Help people picture quantum programming in their heads, and make it interesting and beautiful enough that they stay.
@@ -32,7 +46,8 @@ Each stage ends with something that works.
 - [x] Sample topic "Measurement" (`src/course/`)
 - [ ] The team approves the sample
 - [x] Gates topic
-- [ ] Topics: qubit, Bloch sphere, phase. Tasks only from openly licensed textbooks, credited (see research/08); check each licence and solution
+- [x] Sphere and phase topic, with the "Autopilot" challenge (`src/course/phase.ts`, rules in `autopilot.ts`)
+- [ ] Topic: qubit. Tasks only from openly licensed textbooks, credited (see research/08); check each licence and solution
 - [x] The matching Qiskit code under lessons and solved tasks, read-only
 - [x] "Challenge a friend": a link with the answer hidden (`#task=<id>`, strict parsing)
 - [x] "Stuck?" panel: outside places to ask (no in-game hints, team decision)

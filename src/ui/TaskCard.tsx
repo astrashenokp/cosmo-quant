@@ -5,7 +5,7 @@ import { judge, parseAnswer, type QuizTask, type Verdict } from "../course/task"
 import { ZERO, apply, bloch, countZeros, path, type Gate, type State, type Vec3 } from "../sim/qubit";
 import { Bars } from "./Bars";
 import { Code } from "./Code";
-import { signed } from "./format";
+import { amplitude } from "./format";
 import type { Scene } from "./scene";
 import { Stuck } from "./Stuck";
 import { t, type Lang } from "./strings";
@@ -166,14 +166,15 @@ export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, d
       )}
       {visual && task.kind === "choice" && task.demos.length > 0 && (
         <div class="play">
-          <p class="help">{t(lang, "watchHelp")}</p>
+          {/* Only "ry" turns are labelled with the angle on the circle of amplitudes. */}
+          {task.demos.some((demo) => demo.circuit.some((gate) => gate.name === "ry")) && <p class="help">{t(lang, "watchHelp")}</p>}
           <div class="row">
             {task.demos.map((demo) => (
               <button key={demo.label.en} disabled={!tried && !peeked} onClick={() => watch(demo.start, demo.circuit)}>{demo.label[lang]}</button>
             ))}
           </div>
           {watched && (
-            <p ref={readout} aria-live="polite" class="help">{t(lang, "qubitNow", { a: signed(watched[0][0]), b: signed(watched[1][0]) })}</p>
+            <p ref={readout} aria-live="polite" class="help">{t(lang, "qubitNow", { a: amplitude(watched[0]), b: amplitude(watched[1]) })}</p>
           )}
         </div>
       )}
@@ -187,7 +188,7 @@ export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, d
           </ol>
           <button disabled={!tried && !peeked} onClick={walk}>{t(lang, run.at < task.circuit.length ? "walk" : "walkAgain")}</button>
           <p ref={readout} aria-live="polite" class="help">
-            {t(lang, "qubitNow", { a: signed(run.state[0][0]), b: signed(run.state[1][0]) })} {t(lang, "bit", { bit: run.bit })}
+            {t(lang, "qubitNow", { a: amplitude(run.state[0]), b: amplitude(run.state[1]) })} {t(lang, "bit", { bit: run.bit })}
           </p>
         </div>
       )}

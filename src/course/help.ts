@@ -6,15 +6,15 @@ export const PLACES = [
     url: "https://quantumcomputing.stackexchange.com/",
     note: {
       en: "Questions and answers. Reading needs no account. To post: 13+, in the EU 16+.",
-      uk: "Питання й відповіді. Читати можна без акаунта. Щоб писати: від 13 років, у ЄС від 16.",
+      uk: "Запитання й відповіді. Читати можна без акаунта. Щоб писати: від 13 років, у ЄС — від 16.",
     },
   },
   {
     name: "QWorld Discord",
     url: "https://discord.com/invite/akCvr7U87g",
     note: {
-      en: "The chat of QWorld, the organisation behind the textbook of the first two topics. 13+, or older where your country requires it.",
-      uk: "Чат QWorld, організації, що створила підручник перших двох тем. Від 13 років або старше, якщо так вимагає твоя країна.",
+      en: "The chat of QWorld, the organisation behind textbooks used in the first three topics. 13+, or older where your country requires it.",
+      uk: "Чат QWorld, організації, чиї підручники використано в перших трьох темах. Від 13 років або старше, якщо так вимагає твоя країна.",
     },
   },
 ] as const;

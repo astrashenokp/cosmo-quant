@@ -11,17 +11,17 @@ Requirements: [hackathon.md](hackathon.md). Everything in [brackets] is for the 
 
 **Who it is for.** First and second year students and curious beginners, in English or Ukrainian.
 
-**What we built.** A website where each topic has a short lesson you can play with, textbook tasks and one challenge. In Measurement and Gates you answer first, then use the 3D Bloch sphere to check: step through a circuit, compare choices or run 100 shots. Single-qubit lesson steps without a mid-way measurement show Qiskit code for their state and gates, and numeric tasks show the full experiment once answered. A link challenges a friend with the answer hidden, and "Stuck?" lists places to ask people.
+**What we built.** A website where each topic has a short lesson you can play with, textbook tasks and one challenge. In Measurement, Gates and Sphere and phase you answer the tasks first, then use the 3D Bloch sphere to check: step through a circuit, compare choices or run 100 shots. Single-qubit lesson steps without a mid-way measurement show Qiskit code for their state and gates, and numeric tasks show the full experiment once answered. A link challenges a friend with the answer hidden, and "Stuck?" lists places to ask people.
 
-**What works now.** Three topics (Measurement, Gates, Catch the spy, with a game about the BB84 key exchange) and a free lab for one qubit. No accounts and no server.
+**What works now.** Four topics (Measurement; Gates; Sphere and phase, with a game where you program a qubit's flight; Catch the spy, with a game about the BB84 key exchange) and a free lab for one qubit. No accounts and no server.
 
-**Built with.** TypeScript, Preact, Three.js, Vite, Vitest. Tasks adapted from QWorld Bronze-Qiskit and from Hughes et al., Quantum Computing for the Quantum Curious (both CC BY 4.0).
+**Built with.** TypeScript, Preact, Three.js, Vite, Vitest. Tasks adapted from QWorld Bronze-Qiskit and Silver and from Hughes et al., Quantum Computing for the Quantum Curious (all CC BY 4.0).
 
-**How we checked it.** Numeric answers are computed by our simulator; multiple-choice keys are written by hand and checked in tests by going through the cases. In Measurement and Gates, where the textbook prints a result, ours matches. The Qiskit programs for the numeric tasks were run in Qiskit 2.6.3 and gave the expected frequencies. [Number of people who tried it, what happened, and one thing you changed because of it.]
+**How we checked it.** Numeric answers are computed by our simulator; multiple-choice keys are written by hand and checked in tests by going through the cases. In Measurement and Gates, where the textbook prints a result, ours matches. The Qiskit programs for the numeric tasks were run in Qiskit 2.6.3 and gave the expected frequencies (not yet repeated for the three new tasks of Sphere and phase). [Number of people who tried it, what happened, and one thing you changed because of it.]
 
 **What we learned.** [In your own words.]
 
-**Prior work.** [Say "none" if so.] The practice tasks are adapted from two open textbooks; everything else was built by the team with AI help during the event. [Confirm.]
+**Prior work.** [Say "none" if so.] The practice tasks are adapted from open course materials (QWorld Bronze-Qiskit and Silver, and one textbook); everything else was built by the team with AI help during the event. [Confirm.]
 
 **AI use.** We used Claude Code (Anthropic). It wrote most of the research notes, design documents, code, tests and lesson texts, and ran automated checks with several AI agents. The team chose the problem and the direction, asked for changes, and [say what you reviewed and changed yourselves].
 
@@ -37,7 +37,7 @@ The rules require stating the division first. Record the published site in a fre
 | 0:20 | Topic list | "We are [team]. Students learn these gates on paper and often cannot see them. We built a place to practise seeing them." |
 | 0:35 | Gates, "Z flips a sign": press Z | "Z keeps the chances of 0 and 1 the same, yet here the arrow swings to the other side. The next H turns that difference into 1 instead of 0." |
 | 0:55 | Gates, practice task 3: type 500, "Check"; switch on "Show on the sphere"; "Do the next step" four times; type 1000, "Check" | "First you answer. Then you follow each step and see where the arrow really ends." |
-| 1:35 | Catch the spy, "Challenge": "Compare bases", "Check 6 at random" (again if needed) until a mismatch shows, then "Spy on the line". Retake if the night had no spy | "One spy night. Alice and Bob compare bases, then check some bits. A mismatch means Eve measured on the way: spy on the line." |
+| 1:35 | Sphere and phase, "Challenge", flight 1: "H", predict \|+i⟩, "Launch" (it misses); "Clear", "S", "H", predict \|0⟩, "Launch" (it lands) | "Now you fly. Build the program, predict where the arrow ends, then launch. This one misses. With S in front it lands." |
 | 1:55 | Gates task: open "The same in Qiskit"; switch to Ukrainian | "The same experiment in Qiskit. And it all works in Ukrainian." |
 | 2:05 | [A diagram or the code, shown by a team member] | "How it works: our own one-qubit simulator computes the numeric answers, Three.js draws the sphere, there is no server. [What we learned.]" |
 | 2:25 | The two piles again | "The code and lesson texts were mostly written with AI, and our README says so. Predict first, then look." |

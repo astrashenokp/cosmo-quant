@@ -9,3 +9,11 @@ export function percent(p: number): string {
 
 // Rounding noise must not print as "−0.00".
 export const signed = (x: number) => (Math.abs(x) < 0.005 ? 0 : x).toFixed(2).replace("-", "−");
+
+/** An amplitude as text: "0.60", "−0.71i" or "0.50 + 0.50i". */
+export function amplitude([re, im]: readonly [re: number, im: number]): string {
+  if (Math.abs(im) < 0.005) return signed(re);
+  const imaginary = `${signed(Math.abs(im))}i`;
+  if (Math.abs(re) < 0.005) return im < 0 ? `−${imaginary}` : imaginary;
+  return `${signed(re)} ${im < 0 ? "−" : "+"} ${imaginary}`;
+}

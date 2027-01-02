@@ -18,6 +18,13 @@ export const QWORLD: Source = {
   ...BY,
 };
 
+export const QWORLD_SILVER: Source = {
+  book: "QWorld Silver",
+  author: "Maksim Dimitrijev, QWorld",
+  url: "https://gitlab.com/qworld/silver",
+  ...BY,
+};
+
 export const QUANTUM_CURIOUS: Source = {
   book: "Quantum Computing for the Quantum Curious (Springer 2021)",
   author: "Hughes, Isaacson, Perry, Sun, Turner",
@@ -32,7 +39,7 @@ export type LessonStep = {
   /** A slider that turns the state instead of fixed choices. */
   turn?: true;
   /** Buttons that apply gates. */
-  gates?: readonly (Gate["name"] & ("x" | "z" | "h"))[];
+  gates?: readonly (Gate["name"] & ("x" | "z" | "h" | "s"))[];
   /** The step measures between gates, so "100 shots" and the Qiskit view would show another experiment. */
   once?: true;
   /** A strip of qubits sent from Alice to Bob, instead of one qubit. */
@@ -46,6 +53,8 @@ export type Task = {
   id: string;
   /** Where it is in the book, e.g. "One Qubit, task 1". */
   from: string;
+  /** Set when the task comes from another book than the rest of its topic. */
+  source?: Source;
   ask: Text;
   solution: Text;
 } & (
@@ -58,19 +67,21 @@ export type Task = {
   | { kind: "choice"; options: readonly Text[]; correct: number; demos: readonly Demo[] }
   /** The game of "Catch the spy"; `solution` is its note on the math. */
   | { kind: "spy-game" }
+  /** The game of "Sphere and phase"; `solution` describes the gates. */
+  | { kind: "autopilot" }
 );
 
 /** A task with one answer to check. */
-export type QuizTask = Exclude<Task, { kind: "spy-game" }>;
+export type QuizTask = Exclude<Task, { kind: "spy-game" | "autopilot" }>;
 
 export const usesSphere = (task: Task) =>
-  task.kind === "percent" || task.kind === "count" || (task.kind === "choice" && task.demos.length > 0);
+  task.kind === "percent" || task.kind === "count" || task.kind === "autopilot" || (task.kind === "choice" && task.demos.length > 0);
 
 export type Topic = {
-  id: "measurement" | "gates" | "spy";
-  title: "topicMeasurement" | "topicGates" | "topicSpy";
-  about: "aboutMeasurement" | "aboutGates" | "aboutSpy";
-  story: "storyMeasurement" | "storyGates" | "storySpy";
+  id: "measurement" | "gates" | "phase" | "spy";
+  title: "topicMeasurement" | "topicGates" | "topicPhase" | "topicSpy";
+  about: "aboutMeasurement" | "aboutGates" | "aboutPhase" | "aboutSpy";
+  story: "storyMeasurement" | "storyGates" | "storyPhase" | "storySpy";
   source: Source;
   lesson: readonly LessonStep[];
   practice: readonly QuizTask[];

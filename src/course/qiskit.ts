@@ -9,13 +9,27 @@ const gateLine = (gate: Gate) => {
   return `qc.${gate.name}(radians(${num(gate.angle)}), 0)`;
 };
 
-/** `start` must have real amplitudes. A final measurement is added when the circuit has none. */
-export function toQiskit(start: State, circuit: readonly Instruction[], shots: number) {
-  const [[a], [b]] = start;
-  const prepare: string[] = [];
-  if (Math.abs(a) < 1e-9 && b > 0) prepare.push("# prepare |1⟩", "qc.x(0)");
-  else if (Math.abs(b) > 1e-9 || a < 0) prepare.push("# prepare the state", `qc.ry(2 * atan2(${num(b)}, ${num(a)}), 0)`);
+const EPS = 1e-9;
 
+/** Code that makes `start` from |0⟩. A global phase, which no measurement can see, is left out. */
+function preparation([[a, ai], [b, bi]]: State): string[] {
+  const complex = Math.abs(ai) > EPS || Math.abs(bi) > EPS;
+  const sizeA = Math.hypot(a, ai), sizeB = Math.hypot(b, bi);
+  // The phase of b seen from a, in degrees. For real amplitudes the signs are kept as they are.
+  const turn = complex ? ((Math.atan2(bi, b) - Math.atan2(ai, a)) * 180) / Math.PI : 0;
+  if (sizeA < EPS && (complex || b > 0)) return ["# prepare |1⟩", "qc.x(0)"];
+  const flat = Math.abs(Math.sin((turn * Math.PI) / 180)) < EPS;
+  const x = complex ? sizeA : a;
+  const y = complex ? sizeB * (flat ? Math.cos((turn * Math.PI) / 180) : 1) : b;
+  if (Math.abs(y) < EPS && x > 0) return [];
+  const lines = ["# prepare the state", `qc.ry(2 * atan2(${num(y)}, ${num(x)}), 0)`];
+  if (!flat) lines.push(`qc.p(radians(${num(((turn + 540) % 360) - 180)}), 0)`);
+  return lines;
+}
+
+/** A final measurement is added when the circuit has none. */
+export function toQiskit(start: State, circuit: readonly Instruction[], shots: number) {
+  const prepare = preparation(start);
   const steps = circuit.includes("measure") ? circuit : [...circuit, "measure" as const];
   const body = steps.flatMap((step) => {
     if (step === "measure") return ["qc.measure(0, 0)"];

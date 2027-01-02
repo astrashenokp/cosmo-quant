@@ -53,7 +53,7 @@ const LESSON: readonly LessonStep[] = [
     title: { en: "Turning", uk: "Поворот" },
     body: {
       en: "You can also turn the arrow by any angle. The textbook draws the amplitudes as a point (a, b) on a flat circle: |0⟩ is at 0°, |1⟩ at 90°. Turning |0⟩ by t gives cos t |0⟩ + sin t |1⟩. Move the slider.",
-      uk: "Стрілку також можна повернути на будь-який кут. Підручник зображає амплітуди точкою (a, b) на плоскому колі: |0⟩ це 0°, |1⟩ це 90°. Поворот |0⟩ на кут t дає cos t |0⟩ + sin t |1⟩. Порухай повзунок.",
+      uk: "Стрілку також можна повернути на будь-який кут. Підручник зображає амплітуди точкою (a, b) на плоскому колі: |0⟩ — це 0°, |1⟩ — це 90°. Поворот |0⟩ на кут t дає cos t |0⟩ + sin t |1⟩. Порухай повзунок.",
     },
     states: [],
     turn: true,
@@ -120,12 +120,12 @@ const PRACTICE: readonly QuizTask[] = [
       { label: { en: "M = turn by 45°, twice", uk: "M = поворот на 45°, двічі" }, start: ZERO, circuit: [turn(45), turn(45)] },
     ],
     ask: {
-      en: "An operator M turns |0⟩ into |+⟩. You apply M once more. M uses only real numbers, so the state stays on the circle of amplitudes. What can the state be now?",
-      uk: "Оператор M перетворює |0⟩ на |+⟩. M застосовують ще раз. M містить лише дійсні числа, тому стан лишається на колі амплітуд. Яким тепер може бути стан?",
+      en: "A gate M turns |0⟩ into |+⟩. You apply M once more. M uses only real numbers, so the state stays on the circle of amplitudes. What can the state be now?",
+      uk: "Вентиль M перетворює |0⟩ на |+⟩. M застосовують ще раз. M містить лише дійсні числа, тому стан лишається на колі амплітуд. Яким тепер може бути стан?",
     },
     solution: {
-      en: "On the circle two kinds of operator do the first step. A reflection (H) brings you back to |0⟩. A rotation by 45° carries on to |1⟩.",
-      uk: "На колі такий перший крок можуть зробити оператори двох видів. Відображення (H) повертає стан у |0⟩. Поворот на 45° веде далі, до |1⟩.",
+      en: "On the circle two kinds of gate can make that first step. A reflection (H) brings you back to |0⟩. A rotation by 45° carries on to |1⟩.",
+      uk: "На колі такий перший крок можуть зробити вентилі двох видів. Відображення (H) повертає стан у |0⟩. Поворот на 45° веде далі, до |1⟩.",
     },
   },
   {
@@ -140,8 +140,8 @@ const PRACTICE: readonly QuizTask[] = [
       { label: { en: "M = turn by −135°, twice", uk: "M = поворот на −135°, двічі" }, start: ONE, circuit: [turn(-135), turn(-135)] },
     ],
     ask: {
-      en: "An operator M turns |1⟩ into |−⟩. You apply M once more. M uses only real numbers, so the state stays on the circle of amplitudes. What can the state be now?",
-      uk: "Оператор M перетворює |1⟩ на |−⟩. M застосовують ще раз. M містить лише дійсні числа, тому стан лишається на колі амплітуд. Яким тепер може бути стан?",
+      en: "A gate M turns |1⟩ into |−⟩. You apply M once more. M uses only real numbers, so the state stays on the circle of amplitudes. What can the state be now?",
+      uk: "Вентиль M перетворює |1⟩ на |−⟩. M застосовують ще раз. M містить лише дійсні числа, тому стан лишається на колі амплітуд. Яким тепер може бути стан?",
     },
     solution: {
       en: "A reflection (H) brings you back to |1⟩. A rotation by −135° goes on to −|0⟩, which no measurement can tell from |0⟩.",
@@ -193,8 +193,8 @@ const CHALLENGE: Task = {
     { label: { en: "Turn by 45°, then Z", uk: "Поворот на 45°, потім Z" }, start: real(0.6, 0.8), circuit: [turn(45), z] },
   ],
   ask: {
-    en: "Ref(θ) reflects the circle over the line at angle θ. How can you build it from Z and a rotation?",
-    uk: "Ref(θ) відображає коло відносно прямої під кутом θ. Як скласти його з Z і повороту?",
+    en: "Call Ref(θ) the mirror over the line at angle θ. How can you build it from Z and a rotation?",
+    uk: "Нехай Ref(θ) — дзеркало відносно прямої під кутом θ. Як скласти його з Z і повороту?",
   },
   solution: {
     en: "Z reflects over the horizontal line. Turning by 2θ afterwards moves that mirror to the angle θ. Check with H, where θ = 22.5°: Z, then a turn by 45°.",

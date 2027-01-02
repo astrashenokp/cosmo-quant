@@ -26,6 +26,7 @@ Nothing is published automatically. Read the release checklist in [docs/SECURITY
 
 ## Works now
 - Topics "Measurement" and "Gates": a short lesson, textbook tasks with an optional 3D view, one challenge each
+- Topic "Sphere and phase": a lesson with the S gate and complex amplitudes, textbook tasks and the game "Autopilot" (build a program of H and S, predict where it ends, then watch it fly)
 - Topic "Catch the spy" (BB84): a lesson, textbook questions and the game "Three nights on the line"
 - Free lab: gates X, Y, Z, H, S, measurement, 100 shots
 - 3D sphere: drag or arrow keys to turn, animated gate rotations with a trail
@@ -44,6 +45,8 @@ Code: [MIT](LICENSE). Lessons, tasks and interface texts: [CC BY 4.0](LICENSE-TE
 [Three.js](https://github.com/mrdoob/three.js) (MIT), [Preact](https://github.com/preactjs/preact) (MIT). Built with Vite (MIT), Vitest (MIT), TypeScript (Apache-2.0). Licence texts shipped with the site: [public/third-party-licenses.txt](public/third-party-licenses.txt).
 
 Tasks in the topics "Measurement" and "Gates" are adapted and translated from [QWorld Bronze-Qiskit](https://gitlab.com/qworld/bronze-qiskit) by Abuzer Yakaryilmaz, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Practice tasks in "Sphere and phase" are adapted and translated from two sources. From [QWorld Silver](https://gitlab.com/qworld/silver), text by Maksim Dimitrijev, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Task 1 of "C05 Global and Local Phase" and Task 2 of "C08 Operations on Bloch Sphere". Changes: the first was split into three numeric questions, each asking for one of the two probabilities, and the second made multiple-choice; both were reworded with added explanations; the solutions are ours; no code was taken. From section 6.8, questions 9 and 11, of Quantum Computing for the Quantum Curious (authors and link below, CC BY 4.0). Changes: both were made multiple-choice and reworded; question 9 no longer asks for matrix multiplication; question 11 no longer asks to use the IBM simulator and asks for which states the counts change; the solutions are ours. The lesson and the "Autopilot" challenge are our own.
 
 The questions in "Catch the spy" are adapted and translated from section 5.7 of C. Hughes, J. Isaacson, A. Perry, R. F. Sun, J. Turner, [Quantum Computing for the Quantum Curious](https://link.springer.com/book/10.1007/978-3-030-61601-4) (Springer, 2021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: the questions were made multiple-choice and reworded; two now ask only about detection (the book also asks that Eve learns the bit), conditions were added and one question was omitted; the solutions are ours. The game is based on the protocol in sections 5.3 and 5.4 of the same book.
 

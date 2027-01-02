@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "preact/hooks";
+import type { Pilot } from "../course/autopilot";
 import type { Game } from "../course/bb84";
 import { usesSphere, type Topic } from "../course/task";
+import { Autopilot } from "./Autopilot";
 import { Playground } from "./Playground";
 import { Share } from "./Share";
 import { SpyGame } from "./SpyGame";
@@ -28,17 +30,20 @@ type Props = {
   onPeek: (id: string) => void;
   game: Game;
   setGame: (game: Game) => void;
+  pilot: Pilot;
+  setPilot: (pilot: Pilot) => void;
   nextTopic?: { title: Topic["title"]; open: () => void };
 };
 
 const PARTS = ["learn", "practice", "challenge"] as const;
 
-export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show, back, challenged, visit, peeked, onPeek, game, setGame, nextTopic }: Props) {
+export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show, back, challenged, visit, peeked, onPeek, game, setGame, pilot, setPilot, nextTopic }: Props) {
   const { part, lesson, task, visual } = place;
   const go = (change: Partial<Place>) => setPlace({ ...place, ...change });
   const { lesson: LESSON, practice: PRACTICE, challenge: CHALLENGE } = topic;
   const step = LESSON[lesson]!;
   const current = part === "challenge" ? CHALLENGE : PRACTICE[task]!;
+  const source = current.source ?? topic.source;
   const heading = useRef<HTMLHeadingElement>(null);
 
   // A new page starts at its heading, for the eyes and for the keyboard.
@@ -84,7 +89,8 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
           <h3 ref={heading} tabIndex={-1}>
             {part === "challenge" ? t(lang, "challenge") : t(lang, "taskN", { n: task + 1 })}
           </h3>
-          {usesSphere(current) && (
+          {/* The Autopilot flies on the sphere, so there it is always on. */}
+          {usesSphere(current) && current.kind !== "autopilot" && (
             <label class="switch">
               <input type="checkbox" checked={visual} onChange={(e) => {
                 go({ visual: e.currentTarget.checked });
@@ -107,7 +113,9 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
           )}
           {challenged === current.id && <p class="note">{t(lang, "challenged")}</p>}
           {/* The key gives every task a fresh answer box. */}
-          {current.kind === "spy-game" ? (
+          {current.kind === "autopilot" ? (
+            <Autopilot key={`${current.id}-${visit}`} lang={lang} task={current} pilot={pilot} setPilot={setPilot} show={show} onSolved={() => onSolved(current.id)} />
+          ) : current.kind === "spy-game" ? (
             <SpyGame key={`${current.id}-${visit}`} lang={lang} task={current} game={game} setGame={setGame} onSolved={() => onSolved(current.id)} />
           ) : (
             <TaskCard key={`${current.id}-${visit}`} lang={lang} task={current} visual={visual} show={show}
@@ -123,8 +131,14 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
           )}
           <Share key={`share-${current.id}`} lang={lang} id={current.id} />
           <p class="help source">
-            {current.kind === "spy-game" ? t(lang, "basedOn") : t(lang, "adapted", { from: current.from })} <a href={topic.source.url} target="_blank" rel="noreferrer">{topic.source.book}</a> ({topic.source.author}),{" "}
-            <a href={topic.source.licenceUrl} target="_blank" rel="noreferrer">{topic.source.licence}</a>. <a href="./third-party-licenses.txt" target="_blank" rel="noreferrer">{t(lang, "licences")}</a>
+            {/* The Autopilot is our own game, so it credits no book. */}
+            {current.kind !== "autopilot" && (
+              <>
+                {current.kind === "spy-game" ? t(lang, "basedOn") : t(lang, "adapted", { from: current.from })} <a href={source.url} target="_blank" rel="noreferrer">{source.book}</a> ({source.author}),{" "}
+                <a href={source.licenceUrl} target="_blank" rel="noreferrer">{source.licence}</a>.{" "}
+              </>
+            )}
+            <a href="./third-party-licenses.txt" target="_blank" rel="noreferrer">{t(lang, "licences")}</a>
           </p>
         </section>
       )}

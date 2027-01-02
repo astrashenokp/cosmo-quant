@@ -18,6 +18,8 @@ const VIEWS = [
 
 export function FlatSphere({ lang, scene }: { lang: Lang; scene: Scene }) {
   const end = scene.path[scene.path.length - 1]!;
+  // A zero vector means the state is not to be shown: no arrow.
+  const hidden = end.every((v) => v === 0);
   return (
     <div class="flat">
       <p>{t(lang, "noWebgl")}</p>
@@ -28,7 +30,7 @@ export function FlatSphere({ lang, scene }: { lang: Lang; scene: Scene }) {
         return (
           <figure key={view}>
             <svg viewBox="-145 -145 290 290" role="img"
-              aria-label={t(lang, "flatArrow", { view: name, x: signed(end[0]), axis, v: signed(end[axis === "z" ? 2 : 1]), ket: kets[0][0] })}>
+              aria-label={hidden ? t(lang, "flatHidden", { view: name }) : t(lang, "flatArrow", { view: name, x: signed(end[0]), axis, v: signed(end[axis === "z" ? 2 : 1]), ket: kets[0][0] })}>
               <circle r={R} class="flat-ring" />
               <line x1={-R} x2={R} class="flat-axis" />
               <line y1={-R} y2={R} class="flat-axis" />
@@ -36,8 +38,12 @@ export function FlatSphere({ lang, scene }: { lang: Lang; scene: Scene }) {
                 <text key={ket} x={kx * (R + 22)} y={ky * (R + 22)}>{ket}</text>
               ))}
               {scene.trail && <polyline class="flat-trail" points={scene.path.map((p) => project(p, view).join(",")).join(" ")} />}
-              <line x2={x} y2={y} class="flat-arrow" />
-              <circle cx={x} cy={y} r="7" class="flat-tip" />
+              {!hidden && (
+                <>
+                  <line x2={x} y2={y} class="flat-arrow" />
+                  <circle cx={x} cy={y} r="7" class="flat-tip" />
+                </>
+              )}
             </svg>
             <figcaption>{name}</figcaption>
           </figure>

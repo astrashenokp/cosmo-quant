@@ -1,9 +1,10 @@
 import { GATES } from "./gates";
 import { MEASUREMENT } from "./measurement";
+import { PHASE } from "./phase";
 import { SPY } from "./spy";
 import type { Topic } from "./task";
 
-export const TOPICS: readonly Topic[] = [MEASUREMENT, GATES, SPY];
+export const TOPICS: readonly Topic[] = [MEASUREMENT, GATES, PHASE, SPY];
 
 export const tasksOf = (topic: Topic) => [...topic.practice, topic.challenge];
 
