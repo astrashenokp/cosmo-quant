@@ -45,6 +45,7 @@ const LESSON: readonly LessonStep[] = [
       uk: "Після відповіді 0 кубіт перебуває в |0⟩. Після 1 у |1⟩. Виміряй двічі поспіль, не готуючи заново, і переконайся.",
     },
     states: [{ label: "0.6|0⟩ + 0.8|1⟩", state: real(0.6, 0.8) }],
+    once: true,
   },
   {
     title: { en: "The H gate", uk: "Вентиль H" },
@@ -54,6 +55,7 @@ const LESSON: readonly LessonStep[] = [
     },
     states: [{ label: "|0⟩", state: ZERO }, { label: "|1⟩", state: ONE }],
     gates: ["h"],
+    once: true,
   },
 ];
 

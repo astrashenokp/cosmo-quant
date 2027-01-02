@@ -95,7 +95,7 @@ export function Puzzles({ lang, at, setAt, first, setFirst, setHidden, show, toT
       <h3 ref={heading} tabIndex={-1}>{t(lang, "puzzleTitle")}</h3>
       {at === 0 && <p class="ask">{t(lang, "puzzleIntro")}</p>}
       {screen.hidden && !done && <p class="help">{t(lang, "puzzleHidden")}</p>}
-      <details class="stuck">
+      <details class="stuck" open={at === 0}>
         <summary>{t(lang, "gateKey")}</summary>
         {(["keyH", "keyX", "keyZ", "keyS", "keyMeasure"] as const).map((key) => <p key={key} class="help">{t(lang, key)}</p>)}
       </details>
