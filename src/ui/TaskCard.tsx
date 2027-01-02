@@ -60,6 +60,9 @@ export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, d
     if (next === "right") {
       setOpen(true);
       if (!peeked) onSolved();
+    } else if (task.kind === "choice" && !done) {
+      // Otherwise clicking through the options would count as solving.
+      onPeek();
     }
   };
 

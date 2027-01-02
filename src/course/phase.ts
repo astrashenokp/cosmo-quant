@@ -52,8 +52,8 @@ const LESSON: readonly LessonStep[] = [
   {
     title: { en: "The number i", uk: "Число i" },
     body: {
-      en: "S leaves a alone and multiplies b by a new number, i. So |+i⟩ = (|0⟩ + i|1⟩)/√2. All you need here: i times i is −1, which is why two S make one Z. Textbooks write a state as cos θ|0⟩ + f·sin θ|1⟩. Here π means 180°, and f is a factor of size 1, such as −1, i or e^(iπ/4). It turns the arrow around the vertical axis and never changes the chances of 0 and 1.",
-      uk: "S не чіпає a, а b множить на нове число i. Тому |+i⟩ = (|0⟩ + i|1⟩)/√2. Тут досить знати одне: i помножити на i дорівнює −1, ось чому два S дають один Z. У підручниках стан записують як cos θ|0⟩ + f·sin θ|1⟩. Тут π означає 180°, а f — це множник із модулем 1, наприклад −1, i чи e^(iπ/4). Він повертає стрілку навколо вертикальної осі й ніколи не змінює ймовірності 0 і 1.",
+      en: "S leaves a alone and multiplies b by a new number, i. So |+i⟩ = (|0⟩ + i|1⟩)/√2. All you need here: i times i is −1, which is why two S make one Z. With i around, a chance is the size of an amplitude squared, |a|² and |b|²: for |+i⟩, |i/√2|² = 1/2. Textbooks write a state as cos α|0⟩ + f·sin α|1⟩, where α is half of the tilt θ on the sphere. Here π means 180°, and f is a factor of size 1, such as −1, i or e^(iπ/4). It turns the arrow around the vertical axis and never changes the chances of 0 and 1.",
+      uk: "S не чіпає a, а b множить на нове число i. Тому |+i⟩ = (|0⟩ + i|1⟩)/√2. Тут досить знати одне: i помножити на i дорівнює −1, ось чому два S дають один Z. Коли є i, ймовірність — це квадрат модуля амплітуди, |a|² і |b|²: для |+i⟩ це |i/√2|² = 1/2. У підручниках стан записують як cos α|0⟩ + f·sin α|1⟩, де α — половина кута нахилу θ на сфері. Тут π означає 180°, а f — це множник із модулем 1, наприклад −1, i чи e^(iπ/4). Він повертає стрілку навколо вертикальної осі й ніколи не змінює ймовірності 0 і 1.",
     },
     states: [{ label: "|+⟩", state: PLUS }],
     gates: [s],
@@ -150,8 +150,8 @@ const PRACTICE: readonly QuizTask[] = [
 const CHALLENGE: Task = {
   id: "autopilot", from: "", kind: "autopilot",
   ask: {
-    en: "Fly the qubit to the goal: build a program of up to 4 gates (H, S), then launch. There are four flights. Before launching, predict where the arrow will end: a flight counts only if it lands and your prediction was right.",
-    uk: "Доведи кубіт до цілі: склади програму щонайбільше з 4 вентилів (H, S) і запусти. Усього чотири польоти. Перед запуском передбач, де опиниться стрілка: політ зараховується, лише якщо кубіт влучив у ціль і передбачення правильне.",
+    en: "Fly the qubit to the goal: build a program of up to 4 gates (H, S), then launch. There are four flights. Before launching, predict where your program would take the other start named below: a flight counts only if it lands and your prediction was right.",
+    uk: "Доведи кубіт до цілі: склади програму щонайбільше з 4 вентилів (H, S) і запусти. Усього чотири польоти. Перед запуском передбач, куди твоя програма привела б інший старт, названий нижче: політ зараховується, лише якщо кубіт влучив у ціль і передбачення правильне.",
   },
   solution: {
     en: "S is a quarter turn around the vertical axis, so it keeps the height. H swaps |+⟩ with |0⟩, |−⟩ with |1⟩, and |+i⟩ with |−i⟩. One 0/1 measurement tells two states apart for certain only if they end at opposite ends of the vertical axis.",

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
-  FLIGHTS, KET_NAMES, MAX_GATES, addGate, clear, flightPath, fly, ketOf, landed, launch, nextFlight, predict, undo, won,
-  type Pilot,
+  FLIGHTS, KET_NAMES, MAX_GATES, addGate, clear, flightPath, fly, ketOf, landed, launch, nextFlight, predict, probeOf,
+  retry, undo, won, type Pilot,
 } from "../course/autopilot";
 import type { Task } from "../course/task";
 import { bloch } from "../sim/qubit";
@@ -88,6 +88,7 @@ export function Autopilot({ lang, task, pilot, setPilot, show, onSolved }: Props
   const locked = flying || counted;
   const full = locked || program.length >= MAX_GATES;
   const end = ketOf(fly(starts[0]!, program));
+  const probe = probeOf(pilot);
 
   return (
     <>
@@ -108,10 +109,10 @@ export function Autopilot({ lang, task, pilot, setPilot, show, onSolved }: Props
           : t(lang, "programEmpty")}
       </p>
       <div role="group" aria-labelledby="guess-ask">
-        <p id="guess-ask">{t(lang, sorter ? "sorterGuessAsk" : "guessAsk")}</p>
+        <p id="guess-ask">{t(lang, "probeAsk", { start: probe })}</p>
         <div class="row">
           {KET_NAMES.map((ket) => (
-            <button key={ket} class="tab" aria-pressed={guess === ket} aria-disabled={locked}
+            <button key={ket} class="tab" aria-pressed={guess === ket} aria-disabled={locked || flown !== null}
               onClick={() => change(predict(pilot, ket))}>{ket}</button>
           ))}
         </div>
@@ -146,12 +147,15 @@ export function Autopilot({ lang, task, pilot, setPilot, show, onSolved }: Props
             <p class={counted ? "good" : "bad"}>
               <strong>{t(lang, flown.predicted
                 ? (counted ? "bothRight" : "flightWrong")
-                : (flown.outcome === "landed" ? "guessWrong" : "bothWrong"), { guess: guess!, end })}</strong>
+                : (flown.outcome === "landed" ? "guessWrong" : "bothWrong"), { guess: guess!, start: probe })}</strong>
             </p>
             {won(pilot) && <p class="note">{t(lang, "flightsWon")}</p>}
           </>
         )}
       </div>
+      {done && !counted && (
+        <button onClick={() => { moved.current = true; change(retry(pilot)); }}>{t(lang, "retry")}</button>
+      )}
       {counted && (
         <button class="primary" onClick={() => { moved.current = true; change(nextFlight(pilot)); }}>
           {t(lang, won(pilot) ? "playAgain" : "nextFlight")}

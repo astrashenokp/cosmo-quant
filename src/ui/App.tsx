@@ -2,11 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { TOPICS, parseSolved } from "../course";
 import { newPilot } from "../course/autopilot";
 import { newGame } from "../course/bb84";
+import { SCREENS, parseFirst } from "../course/puzzles";
 import { parseTaskLink, type Target } from "../course/share";
 import { usesSphere, type Topic } from "../course/task";
 import type { ThreeSphere } from "../render/ThreeSphere";
 import { FlatSphere } from "./FlatSphere";
 import { Lab } from "./Lab";
+import { Puzzles } from "./Puzzles";
 import { TopicPage, type Place } from "./TopicPage";
 import type { Scene } from "./scene";
 import { t, type Lang } from "./strings";
@@ -29,6 +31,24 @@ const savedIds = (key: string) => {
   }
 };
 
+const savedFirst = () => {
+  try {
+    return parseFirst(localStorage.getItem("qubit-lab:puzzles"));
+  } catch {
+    return {};
+  }
+};
+
+/** The puzzle screen last shown, so that a reload keeps the explanation in view. */
+const savedScreen = (first: Record<string, unknown>) => {
+  try {
+    const saved = localStorage.getItem("qubit-lab:screen");
+    if (saved !== null && /^\d$/.test(saved) && Number(saved) <= SCREENS.length) return Number(saved);
+  } catch { /* storage can be blocked */ }
+  const open = SCREENS.findIndex((s) => s.puzzles.some((p) => first[p.id] === undefined));
+  return open < 0 ? SCREENS.length : open;
+};
+
 const placeFor = (target: Target): Place => ({ part: target.part, lesson: 0, task: target.task, visual: false });
 
 export function App() {
@@ -37,7 +57,8 @@ export function App() {
   const [visit, setVisit] = useState(0);
   const [game, setGame] = useState(() => newGame(Math.random));
   const [pilot, setPilot] = useState(newPilot);
-  const [peeked, setPeeked] = useState<string[]>(() => savedIds("qubit-lab:peeked"));
+  // Not stored: after a reload an opened or missed task can be counted again.
+  const [peeked, setPeeked] = useState<string[]>([]);
   const [solved, setSolved] = useState<string[]>(() => savedIds("qubit-lab:solved"));
   // Held here so that visiting the free lab does not lose the reader's place.
   const [topicId, setTopicId] = useState<Topic["id"]>(linked?.topic ?? "measurement");
@@ -45,7 +66,11 @@ export function App() {
   const topic = TOPICS.find((item) => item.id === topicId)!;
   const place = places[topicId] ?? { part: "learn", lesson: 0, task: 0, visual: false };
   const [lang, setLang] = useState<Lang>(savedLang);
-  const [mode, setMode] = useState<"topics" | "topic" | "lab">(linked ? "topic" : "topics");
+  // A friend's link goes straight to its task; everyone else starts with the puzzles.
+  const [mode, setMode] = useState<"puzzles" | "topics" | "topic" | "lab">(linked ? "topic" : "puzzles");
+  const [first, setFirst] = useState(savedFirst);
+  const [screen, setScreen] = useState(() => savedScreen(first));
+  const [hidden, setHidden] = useState(false);
   const [scene, setScene] = useState<Scene>({ path: [[0, 0, 1]] });
   const [noWebgl, setNoWebgl] = useState(false);
   const [ready, setReady] = useState(false);
@@ -57,7 +82,8 @@ export function App() {
   // tasks show it only when asked, without moving the text.
   const open = place.part === "learn" ? null : place.part === "challenge" ? topic.challenge : topic.practice[place.task]!;
   const noSphere = open ? !usesSphere(open) : !!topic.lesson[place.lesson]!.strip;
-  const layout = mode === "topics" || (mode === "topic" && noSphere) ? "reading"
+  const layout = mode === "puzzles" ? (screen >= SCREENS.length ? "reading" : hidden ? "task off" : "task")
+    : mode === "topics" || (mode === "topic" && noSphere) ? "reading"
     : mode === "topic" && open ? (place.visual || open.kind === "autopilot" ? "task" : "task off") : undefined;
   const next = TOPICS[TOPICS.indexOf(topic) + 1];
 
@@ -88,9 +114,15 @@ export function App() {
   useEffect(() => {
     try {
       localStorage.setItem("qubit-lab:solved", JSON.stringify(solved));
-      localStorage.setItem("qubit-lab:peeked", JSON.stringify(peeked));
     } catch { /* storage can be blocked */ }
-  }, [solved, peeked]);
+  }, [solved]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("qubit-lab:puzzles", JSON.stringify(first));
+      localStorage.setItem("qubit-lab:screen", String(screen));
+    } catch { /* storage can be blocked */ }
+  }, [first, screen]);
 
   // A link opened while the app is already on screen. The fragment is then removed,
   // so that a reload does not drag the player back to it.
@@ -128,7 +160,8 @@ export function App() {
           <p>{t(lang, "tagline")}</p>
         </div>
         <div class="row header-actions">
-          <button aria-pressed={mode !== "lab"} onClick={() => setMode("topics")}>{t(lang, "topics")}</button>
+          <button aria-pressed={mode === "puzzles"} onClick={() => setMode("puzzles")}>{t(lang, "puzzles")}</button>
+          <button aria-pressed={mode === "topics" || mode === "topic"} onClick={() => setMode("topics")}>{t(lang, "topics")}</button>
           <button aria-pressed={mode === "lab"} onClick={() => setMode("lab")}>{t(lang, "freeLab")}</button>
           <button lang={lang === "en" ? "uk" : "en"} onClick={() => setLang(lang === "en" ? "uk" : "en")}>
             {t(lang, "language")}
@@ -139,7 +172,7 @@ export function App() {
       <main class={layout}>
         <section class="stage">
           <div class={flat ? "canvas gone" : "canvas"} ref={host} />
-          <p class="sphere-off">{t(lang, "sphereOff")}</p>
+          {mode !== "puzzles" && <p class="sphere-off">{t(lang, "sphereOff")}</p>}
           {flat ? (
             <FlatSphere lang={lang} scene={scene} />
           ) : (
@@ -148,6 +181,10 @@ export function App() {
         </section>
 
         <aside>
+          {mode === "puzzles" && (
+            <Puzzles lang={lang} at={screen} setAt={setScreen} first={first} setFirst={setFirst}
+              setHidden={setHidden} show={setScene} toTopics={() => setMode("topics")} />
+          )}
           {mode === "topics" && <Topics lang={lang} solved={solved} open={(id) => { setTopicId(id); setMode("topic"); }} />}
           {mode === "topic" && (
             <TopicPage

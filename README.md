@@ -25,8 +25,9 @@ Nothing is published automatically. Read the release checklist in [docs/SECURITY
 5. Settings, Pages: check that "Enforce HTTPS" is on.
 
 ## Works now
+- The start screen "Can you picture it?": seven puzzles. Read a few lines of Qiskit, say where the arrow ends, then watch it fly; the last two hide the sphere until you answer
 - Topics "Measurement" and "Gates": a short lesson, textbook tasks with an optional 3D view, one challenge each
-- Topic "Sphere and phase": a lesson with the S gate and complex amplitudes, textbook tasks and the game "Autopilot" (build a program of H and S, predict where it ends, then watch it fly)
+- Topic "Sphere and phase": a lesson with the S gate and complex amplitudes, textbook tasks and the game "Autopilot" (build a program of H and S, predict where it takes another start, then watch it fly)
 - Topic "Catch the spy" (BB84): a lesson, textbook questions and the game "Three nights on the line"
 - Free lab: gates X, Y, Z, H, S, measurement, 100 shots
 - 3D sphere: drag or arrow keys to turn, animated gate rotations with a trail
@@ -36,7 +37,7 @@ Nothing is published automatically. Read the release checklist in [docs/SECURITY
 - A "Stuck?" panel on every task with outside places to ask
 - The matching Qiskit code under single-qubit lesson steps without a mid-way measurement, and under numeric tasks once answered or the solution is opened
 - "Challenge a friend": a link that opens a task with the answer hidden
-- Solved tasks and opened solutions are remembered in your browser only
+- Solved tasks and first puzzle answers are remembered in your browser only
 
 ## Licence
 Code: [MIT](LICENSE). Lessons, tasks and interface texts: [CC BY 4.0](LICENSE-TEXTS.md).

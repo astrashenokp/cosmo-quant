@@ -11,7 +11,7 @@ Requirements: [hackathon.md](hackathon.md). Everything in [brackets] is for the 
 
 **Who it is for.** First and second year students and curious beginners, in English or Ukrainian.
 
-**What we built.** A website where each topic has a short lesson you can play with, textbook tasks and one challenge. In Measurement, Gates and Sphere and phase you answer the tasks first, then use the 3D Bloch sphere to check: step through a circuit, compare choices or run 100 shots. Single-qubit lesson steps without a mid-way measurement show Qiskit code for their state and gates, and numeric tasks show the full experiment once answered. A link challenges a friend with the answer hidden, and "Stuck?" lists places to ask people.
+**What we built.** A website that opens on seven puzzles: read a few lines of Qiskit, say where the arrow on the Bloch sphere ends, then watch it fly. Behind them, each topic has a short lesson you can play with, textbook tasks and one challenge. In Measurement, Gates and Sphere and phase you answer the tasks first, then use the 3D Bloch sphere to check: step through a circuit, compare choices or run 100 shots. Single-qubit lesson steps without a mid-way measurement show Qiskit code for their state and gates, and numeric tasks show the full experiment once answered. A link challenges a friend with the answer hidden, and "Stuck?" lists places to ask people.
 
 **What works now.** Four topics (Measurement; Gates; Sphere and phase, with a game where you program a qubit's flight; Catch the spy, with a game about the BB84 key exchange) and a free lab for one qubit. No accounts and no server.
 
@@ -33,7 +33,7 @@ The rules require stating the division first. Record the published site in a fre
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00 | Free lab: H, Z, H, "100 shots" (all 1). "Back to \|0⟩", H, H, "100 shots" (all 0) | "[Division]. Two quantum programs. One has an extra gate, Z, which on its own changes no odds. Without it you always get 0. With it, always 1. Can you picture why?" |
+| 0:00 | Start screen: answer puzzles 1 (H H) and 2 (H Z H), watch both flights | "[Division]. Two quantum programs. One has an extra gate, Z, which on its own changes no odds. Without it you always get 0. With it, always 1. Can you picture why?" |
 | 0:20 | Topic list | "We are [team]. Students learn these gates on paper and often cannot see them. We built a place to practise seeing them." |
 | 0:35 | Gates, "Z flips a sign": press Z | "Z keeps the chances of 0 and 1 the same, yet here the arrow swings to the other side. The next H turns that difference into 1 instead of 0." |
 | 0:55 | Gates, practice task 3: type 500, "Check"; switch on "Show on the sphere"; "Do the next step" four times; type 1000, "Check" | "First you answer. Then you follow each step and see where the arrow really ends." |

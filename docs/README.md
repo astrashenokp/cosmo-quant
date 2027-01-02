@@ -24,3 +24,4 @@
 - [Оцінювання](research/03-evaluation.md)
 - [Український контекст](research/04-ukraine.md)
 - [Перевірка нотаток](research/05-claim-check.md)
+- [Що складно в квантовому програмуванні (англійською)](research/09-learner-feedback.md)

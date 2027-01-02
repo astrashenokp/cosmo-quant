@@ -7,6 +7,90 @@ Read this first in every session. Update "Status" and the checkboxes when someth
 - **Next:** the team sends changes after trying the four topics. The Ukrainian texts of "Sphere and phase" and "Catch the spy" need a read.
 - **Deploy:** prepared, not published. `.github/workflows/deploy.yml` runs by hand only; owner steps are in the README. Lint and end-to-end tests (ARCHITECTURE.md, section 11) do not exist yet.
 
+## Seven days, two people
+Our own target, earlier than the [official deadline](hackathon.md). A is code, B is content and presentation.
+
+| Day | A | B |
+|---|---|---|
+| 1 | publish the site | read the new style and the Ukrainian texts |
+| 2 | fix Autopilot and clickable-until-green questions | fix the four physics sentences |
+| 3–4 | puzzle screen | puzzle texts in EN and UK, `quantum-verifier` |
+| 5 | fix what testers hit; then **no new features** | three students try it |
+| 6 | README, screenshot, architecture note | record the video |
+| 7 | buffer | Devpost |
+
+If day 4 ends without a working puzzle screen, ship only puzzles 1 and 2.
+
+What learners say is hard: [research/09](research/09-learner-feedback.md). It supports "no installation" and "predict what the code does". It does not show that a sphere helps.
+
+**Design:** Apple-like dark style applied in `src/ui/style.css` (system font, no Apple assets, no new library).
+
+**Books:** in `docs/originals/` (not in git); `python docs/download.py` fetches them. Compared: textbook sections 5.7 and 6.8 and the QWorld tasks we name; no wrong answer found. The whole books were not read. The textbook chapter summary before 5.7 says BB84 shares a key "in a secure channel"; do not repeat that, the point of BB84 is that the quantum channel need not be trusted.
+
+## Next step of the idea: "Can you picture it?" (approved and built; not yet tried by a person outside the team)
+From a debate between AI agents (critic, level designer, engineer, researcher, physics checker). Nobody outside the team has tried it.
+
+**The change.** The app opens on a puzzle, not on a list of topics. The topics stay as they are, one click away. A shared `#task=` link skips the puzzles.
+
+**One puzzle:** you see a few lines of Qiskit → you pick where the arrow ends → the sphere flies it → your first try is recorded, and you can go on even if you are wrong.
+
+| # | Gates from \|0⟩ | Answer | Idea it should break |
+|---|---|---|---|
+| 1, 2 (one screen) | H H and H Z H | \|0⟩, \|1⟩ | superposition is a coin flip; same odds mean nothing happened |
+| 3 | H X H | \|0⟩ | X always flips the result (assumption) |
+| 4 | H, measure, H | \|+⟩ 50%, \|−⟩ 50% (pick both) | measuring changes nothing |
+| 5 | H S H | \|−i⟩ | a middle gate either cancels or flips (assumption) |
+| 6, sphere hidden | H S S S H | \|+i⟩ | the direction of a turn does not matter (assumption) |
+| 7, sphere hidden, last | H S H S | \|+⟩ | none claimed: can you do it in your head |
+
+Only puzzles 1, 2 and 4 are close to difficulties found in studies ([research/02](research/02-difficulties.md)), and the match is weak.
+
+**How the debate went**
+| Question | Result |
+|---|---|
+| Type your own Qiskit (engineer) or puzzles (level designer)? | Puzzles. An empty editor gives a beginner no goal. Typing is a stretch goal |
+| Eight puzzles, with Ry angles and extra "retry" circuits? | Cut to seven. Too steep, and Ry clashes with the angles in "Gates" |
+| Delete the topics? | No. They are built and they count for functionality |
+| Is predicting enough to be different? | No. What should make us different: you read code and picture the result, at the end with no sphere. We have not checked that no one else does this |
+
+**Order**
+1. [ ] Publish the current app.
+2. [x] Fix the Autopilot prediction (below).
+3. [x] Puzzle screen, all seven (`course/puzzles.ts`, `ui/Puzzles.tsx`), checked by `quantum-verifier`.
+4. [ ] Three students try it without help. Write down first answers, the last puzzle, where they stop.
+5. [ ] Fix only what they hit.
+6. [ ] README, screenshot, AI disclosure, Ukrainian read.
+7. [ ] Video and Devpost. Leave the last two days before the [deadline](hackathon.md) for this.
+
+**Cut line.** Only if 1–5 are done with a week to spare: after the last puzzle, "now write your own" (gate and measure lines only, strict parser, no `eval`, checked against our `toQiskit`).
+
+**Dropped for now:** the "Qubit" topic, the other drafted missions, more textbook tasks, circuit editor, two qubits, community features.
+
+**Effort** (agent estimate, not measured): puzzles 3–4 person-days, typing: about 150 more lines of code. Build them apart from `TaskCard`, in new `course/puzzles.ts` and `ui/Puzzles.tsx`.
+
+**We are wrong if** testers skip the puzzles or cannot solve the last one. If they already write Qiskit and ask to try their own lines, move typing up.
+
+### Found in review, to fix
+- [x] **Autopilot prediction tests nothing:** every program that lands ends on \|0⟩, so \|0⟩ is always the right guess (`autopilot.ts`). Fix: after building, ask where the same program takes another, randomly drawn start; keep the same start until the program changes. Update the EN and UA text.
+- [x] `phase.ts` lesson: say that the textbook angle is half of our θ, and that for complex amplitudes the chance is \|a\|², not a².
+- [x] `spy.ts`: say unknown qubits cannot be copied **exactly**.
+- [x] `strings.ts`: "only the difference between the two hands" → "only the difference between the two phases can affect results".
+- [ ] `spy.ts`: split the two long instruction paragraphs into numbered steps.
+- [ ] `docs/ARCHITECTURE.md` still says no code exists and describes parts we did not build.
+- [ ] `qubit-quest-docs.zip` is tracked in git; decide before the repository is public.
+- [ ] No tests or build run on push.
+- [ ] From a headless-browser playthrough (no real phone):
+  - ~~choice questions can be solved by clicking until green~~ a wrong pick is no longer counted until reload;
+  - Back leaves the app, and reload returns to the topic list;
+  - ~~after "Solution" and a reload, a correct answer is still not counted~~ fixed;
+  - on a phone, the first lesson's controls are below the fold;
+  - the spy game is a wall of rules, and pressing "Check 6 at random" twice passes the threshold.
+
+### Checked facts about the hackathon and evidence
+- Ties are broken by impact and theme fit, then functionality, then technical implementation ([judging](https://www.cosmohacks.com/judging.html)).
+- When students guessed the result before a physics demo, 30% explained it fully correctly; with no demo 22%, with watching only 24% ([Crouch et al., 2006 talk](https://materials.physics.swarthmore.edu/wp-content/uploads/2012/07/BCCEAug06final.pdf)). Small gain, not quantum, not peer reviewed.
+- In a small Qiskit course (15 students, no control group), concepts did not translate directly into code, mostly for multi-qubit and reversible logic ([report](https://arxiv.org/pdf/2511.02844)). It does not show that our one-qubit problem exists.
+
 ## For judges: the repository (reviewed, not yet done)
 Reader: a hackathon judge with a few minutes who may ask about the code. Goal: sees the app working in under a minute.
 

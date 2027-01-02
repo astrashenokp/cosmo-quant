@@ -7,8 +7,8 @@ type Vec3 = readonly [number, number, number];
 // Physics axes (z up) to Three.js axes (y up). |+> (x) faces the viewer.
 const scene3 = ([x, y, z]: Vec3) => new THREE.Vector3(y, z, x);
 
-const ACCENT = 0x59e0ff;
-const LINE = 0x7f8cc9;
+const ACCENT = 0x0a84ff;
+const LINE = 0x8e8e93;
 const DURATION = 800;
 const TRAIL_POINTS = 64;
 
@@ -27,8 +27,8 @@ function label(text: string, at: THREE.Vector3) {
     g.font = "600 56px system-ui, sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.fillStyle = "#e8ecff";
-    g.shadowColor = "#05060f";
+    g.fillStyle = "#f5f5f7";
+    g.shadowColor = "#000000";
     g.shadowBlur = 12;
     g.fillText(text, 128, 64);
   });
@@ -54,7 +54,7 @@ const glass = () =>
   new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { color: { value: new THREE.Color(0x5566ff) } },
+    uniforms: { color: { value: new THREE.Color(0x0a84ff) } },
     vertexShader: `
       varying vec3 n; varying vec3 v;
       void main() {
@@ -132,7 +132,7 @@ export class ThreeSphere {
 
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(2, 3, 2);
-    this.scene.add(new THREE.AmbientLight(0x8899ff, 0.6), key);
+    this.scene.add(new THREE.AmbientLight(0xffffff, 0.6), key);
     const paint = new THREE.MeshStandardMaterial({
       color: ACCENT, emissive: ACCENT, emissiveIntensity: 0.25, roughness: 0.35, metalness: 0.2,
     });

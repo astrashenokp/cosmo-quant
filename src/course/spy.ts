@@ -38,8 +38,8 @@ const LESSON: readonly LessonStep[] = [
   {
     title: { en: "Eve listens", uk: "Єва підслуховує" },
     body: {
-      en: "Eve grabs the qubit on the way. She does not know the basis, and no device can copy a qubit in an unknown state. To learn something she has to act on this very qubit; the simplest way is to measure it and pass a qubit on. Alice sent 0 as |0⟩. Be Eve with the wrong question: press H, then “Measure once”, then H again. What travels on is |+⟩ or |−⟩. Now be Bob with the right question: press “Measure once”. Press “Prepare again” and repeat: sometimes you get 1, although Alice sent 0. That mismatch is how Eve gets caught.",
-      uk: "Єва перехоплює кубіт дорогою. Базису вона не знає, а жоден пристрій не може скопіювати кубіт у невідомому стані. Щоб щось дізнатися, їй доводиться діяти саме на цей кубіт; найпростіше виміряти його й передати кубіт далі. Аліса надіслала 0 як |0⟩. Будь Євою з не тим запитанням: натисни H, потім «Виміряти раз», потім знову H. Далі летить |+⟩ або |−⟩. Тепер зіграй за Боба й постав правильне запитання: натисни «Виміряти раз». Натисни «Приготувати знову» й повтори: часом випадає 1, хоча Аліса надсилала 0. За цією розбіжністю Єву й ловлять.",
+      en: "Eve grabs the qubit on the way. She does not know the basis, and no device can make an exact copy of a qubit in an unknown state. To learn something she has to act on this very qubit; the simplest way is to measure it and pass a qubit on. Alice sent 0 as |0⟩. Be Eve with the wrong question: press H, then “Measure once”, then H again. What travels on is |+⟩ or |−⟩. Now be Bob with the right question: press “Measure once”. Press “Prepare again” and repeat: sometimes you get 1, although Alice sent 0. That mismatch is how Eve gets caught.",
+      uk: "Єва перехоплює кубіт дорогою. Базису вона не знає, а жоден пристрій не може точно скопіювати кубіт у невідомому стані. Щоб щось дізнатися, їй доводиться діяти саме на цей кубіт; найпростіше виміряти його й передати кубіт далі. Аліса надіслала 0 як |0⟩. Будь Євою з не тим запитанням: натисни H, потім «Виміряти раз», потім знову H. Далі летить |+⟩ або |−⟩. Тепер зіграй за Боба й постав правильне запитання: натисни «Виміряти раз». Натисни «Приготувати знову» й повтори: часом випадає 1, хоча Аліса надсилала 0. За цією розбіжністю Єву й ловлять.",
     },
     states: [{ label: "|0⟩", state: ZERO }],
     gates: ["h"],
@@ -137,8 +137,8 @@ const PRACTICE: readonly QuizTask[] = [
       { en: "Just listen to the announced bases", uk: "Просто слухати оголошені базиси" },
     ], 1,
     {
-      en: "Bob gets untouched qubits, so nothing is out of place. Eve waits for the announcement and asks each copy the right question. In reality unknown qubits cannot be copied.",
-      uk: "Боб отримує неторкані кубіти, тож нічого не видає Єву. Вона чекає на оголошення і ставить кожній копії правильне запитання. Насправді невідомі кубіти скопіювати не можна.",
+      en: "Bob gets untouched qubits, so nothing is out of place. Eve waits for the announcement and asks each copy the right question. In reality unknown qubits cannot be copied exactly.",
+      uk: "Боб отримує неторкані кубіти, тож нічого не видає Єву. Вона чекає на оголошення і ставить кожній копії правильне запитання. Насправді точно скопіювати невідомі кубіти не можна.",
     }),
 ];
 

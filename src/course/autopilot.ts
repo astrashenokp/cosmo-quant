@@ -15,14 +15,26 @@ export type Ket = (typeof KET_NAMES)[number];
 
 export type Launch = {
   outcome: Outcome;
-  /** Was the prediction right? It is about the first start (|+i⟩ in the sorter). */
+  /** Was the prediction right? It is about the other start, see `probeOf`. */
   predicted: boolean;
   /** Sorter only: which start the unknown qubit had, and what its one measurement gave. */
   mystery?: { which: 0 | 1; bit: 0 | 1 };
 };
-export type Pilot = { flight: number; program: readonly AutoGate[]; guess: Ket | null; launch: Launch | null };
+/** `turn` counts the launches left behind, so that every new try asks about another start. */
+export type Pilot = { flight: number; program: readonly AutoGate[]; guess: Ket | null; launch: Launch | null; turn: number };
 
-export const newPilot = (): Pilot => ({ flight: 0, program: [], guess: null, launch: null });
+export const newPilot = (): Pilot => ({ flight: 0, program: [], guess: null, launch: null, turn: 0 });
+
+// A program that lands always takes the flight's own start to |0⟩, so asking about it would give
+// the answer away. The prediction is about a start that is neither that one nor its opposite.
+const PROBES: readonly (readonly Ket[])[] = [
+  ["|0⟩", "|+⟩", "|1⟩", "|−⟩"],
+  ["|0⟩", "|+i⟩", "|1⟩", "|−i⟩"],
+  ["|+⟩", "|+i⟩", "|−⟩", "|−i⟩"],
+  ["|+⟩", "|0⟩", "|−⟩", "|1⟩"],
+];
+
+export const probeOf = ({ flight, turn }: Pilot): Ket => PROBES[flight]![turn % PROBES[flight]!.length]!;
 
 export const fly = (start: State, program: readonly AutoGate[]) =>
   program.reduce((state, name) => apply(state, { name }), start);
@@ -38,7 +50,7 @@ export function flightPath(start: State, program: readonly AutoGate[]): Vec3[] {
   return points;
 }
 
-const KETS: Record<Ket, State> = {
+export const KETS: Record<Ket, State> = {
   "|0⟩": ZERO, "|1⟩": ONE, "|+⟩": PLUS, "|−⟩": MINUS, "|+i⟩": PLUS_I, "|−i⟩": MINUS_I,
 };
 
@@ -62,9 +74,15 @@ export function outcomeOf(flight: number, program: readonly AutoGate[]): Outcome
 export const landed = (pilot: Pilot) => pilot.launch?.outcome === "landed" && pilot.launch.predicted;
 export const won = (pilot: Pilot) => landed(pilot) && pilot.flight === FLIGHTS.length - 1;
 
-/** A counted flight is locked; otherwise any edit takes the qubit back to the start. A new program needs a new prediction. */
-const edit = (pilot: Pilot, program: readonly AutoGate[]): Pilot =>
-  landed(pilot) ? pilot : { ...pilot, program, guess: null, launch: null };
+/** Back to the start, with no prediction. After a launch the question moves to another start. */
+const reset = (pilot: Pilot, program: readonly AutoGate[]): Pilot =>
+  ({ ...pilot, program, guess: null, launch: null, turn: pilot.turn + (pilot.launch ? 1 : 0) });
+
+/** A counted flight is locked; otherwise any edit takes the qubit back to the start. */
+const edit = (pilot: Pilot, program: readonly AutoGate[]): Pilot => (landed(pilot) ? pilot : reset(pilot, program));
+
+/** The same program once more, after a flight that did not count. */
+export const retry = (pilot: Pilot) => (pilot.launch && !landed(pilot) ? reset(pilot, pilot.program) : pilot);
 
 export const addGate = (pilot: Pilot, gate: AutoGate) =>
   pilot.program.length < MAX_GATES ? edit(pilot, [...pilot.program, gate]) : pilot;
@@ -72,14 +90,14 @@ export const undo = (pilot: Pilot) => (pilot.program.length ? edit(pilot, pilot.
 export const clear = (pilot: Pilot) => (pilot.program.length ? edit(pilot, []) : pilot);
 
 export const predict = (pilot: Pilot, guess: Ket): Pilot =>
-  landed(pilot) ? pilot : { ...pilot, guess, launch: null };
+  pilot.launch ? pilot : { ...pilot, guess };
 
 export function launch(pilot: Pilot, rng: Rng): Pilot {
   if (pilot.launch || !pilot.guess || !pilot.program.length) return pilot;
   const starts = FLIGHTS[pilot.flight]!;
   const result: Launch = {
     outcome: outcomeOf(pilot.flight, pilot.program),
-    predicted: ketOf(fly(starts[0]!, pilot.program)) === pilot.guess,
+    predicted: ketOf(fly(KETS[probeOf(pilot)], pilot.program)) === pilot.guess,
   };
   if (starts.length > 1) {
     const which = rng() < 0.5 ? 0 : 1;
@@ -91,5 +109,5 @@ export function launch(pilot: Pilot, rng: Rng): Pilot {
 /** The next flight after a counted one; after the last one, the first again. */
 export function nextFlight(pilot: Pilot): Pilot {
   if (!landed(pilot)) return pilot;
-  return won(pilot) ? newPilot() : { flight: pilot.flight + 1, program: [], guess: null, launch: null };
+  return won(pilot) ? newPilot() : { ...newPilot(), flight: pilot.flight + 1, turn: pilot.turn + 1 };
 }

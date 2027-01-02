@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ZERO, bloch, probabilityOfZero } from "../sim/qubit";
 import {
   FLIGHTS, MAX_GATES, addGate, clear, flightPath, fly, ketOf, launch, newPilot, nextFlight, outcomeOf, predict, undo, won,
-  KET_NAMES, type AutoGate, type Ket, type Pilot,
+  KET_NAMES, KETS, probeOf, retry, type AutoGate, type Ket, type Pilot,
 } from "./autopilot";
 
 const programs = (length: number): AutoGate[][] =>
@@ -10,10 +10,12 @@ const programs = (length: number): AutoGate[][] =>
 const ALL = Array.from({ length: MAX_GATES }, (_, i) => programs(i + 1)).flat();
 const gates = (names: string) => [...names] as AutoGate[];
 const build = (pilot: Pilot, names: string) => gates(names).reduce(addGate, clear(pilot));
+/** The right prediction for the built program. */
+const truth = (pilot: Pilot) => ketOf(fly(KETS[probeOf(pilot)], pilot.program));
 /** Builds the program and predicts correctly. */
 const ready = (pilot: Pilot, names: string) => {
   const built = build(pilot, names);
-  return predict(built, ketOf(fly(FLIGHTS[built.flight]![0]!, built.program)));
+  return predict(built, truth(built));
 };
 const never = () => { throw new Error("no randomness here"); };
 
@@ -60,6 +62,20 @@ describe("flights", () => {
   });
 });
 
+describe("the prediction", () => {
+  it("is not about the goal: for a program that lands, the answer lies on the equator", () => {
+    FLIGHTS.forEach((_, flight) => {
+      for (let turn = 0; turn < 4; turn++) {
+        const at = { ...newPilot(), flight, turn };
+        const answers = new Set(ALL.filter((p) => outcomeOf(flight, p) === "landed").map((p) => truth({ ...at, program: p })));
+        for (const answer of answers) expect(["|+⟩", "|−⟩", "|+i⟩", "|−i⟩"]).toContain(answer);
+      }
+      const first = FLIGHTS[flight]![0]!;
+      for (let turn = 0; turn < 4; turn++) expect(probeOf({ ...newPilot(), flight, turn })).not.toBe(ketOf(first));
+    });
+  });
+});
+
 describe("game", () => {
   it("edits a program of at most four gates", () => {
     const full = build(newPilot(), "hhhh");
@@ -79,22 +95,26 @@ describe("game", () => {
   });
 
   it("counts a flight only if it lands and the prediction was right", () => {
+    // Flight 1 first asks about |0⟩, which "sh" takes to |+⟩ and "h" takes to |+⟩ too.
     const flown = (names: string, guess: Ket) => launch(predict(build(newPilot(), names), guess), never);
-    expect(flown("sh", "|0⟩").launch).toEqual({ outcome: "landed", predicted: true });
+    expect(flown("sh", "|+⟩").launch).toEqual({ outcome: "landed", predicted: true });
     expect(flown("sh", "|1⟩").launch).toEqual({ outcome: "landed", predicted: false });
-    expect(flown("h", "|+i⟩").launch).toEqual({ outcome: "equator", predicted: true });
+    expect(flown("h", "|+⟩").launch).toEqual({ outcome: "equator", predicted: true });
     expect(flown("h", "|0⟩").launch).toEqual({ outcome: "equator", predicted: false });
-    for (const miss of [flown("sh", "|1⟩"), flown("h", "|+i⟩")]) {
+    for (const miss of [flown("sh", "|1⟩"), flown("h", "|+⟩")]) {
       expect(nextFlight(miss)).toBe(miss);
       expect(launch(miss, never)).toBe(miss);
-      expect(predict(miss, "|0⟩").launch).toBeNull();
+      expect(predict(miss, "|0⟩")).toBe(miss);
       expect(addGate(miss, "s").launch).toBeNull();
+      expect(probeOf(retry(miss))).not.toBe(probeOf(miss));
+      expect(retry(miss)).toMatchObject({ program: miss.program, guess: null, launch: null });
     }
-    const hit = flown("sh", "|0⟩");
+    const hit = flown("sh", "|+⟩");
+    expect(retry(hit)).toBe(hit);
     for (const ket of KET_NAMES) expect(predict(hit, ket)).toBe(hit);
     expect(addGate(hit, "s")).toBe(hit);
     expect(undo(hit)).toBe(hit);
-    expect(nextFlight(hit)).toEqual({ ...newPilot(), flight: 1 });
+    expect(nextFlight(hit)).toEqual({ ...newPilot(), flight: 1, turn: 1 });
   });
 
   it("is won after four counted flights and then starts over", () => {
@@ -107,9 +127,8 @@ describe("game", () => {
       expect(won(done)).toBe(true);
       expect(nextFlight(done)).toEqual(newPilot());
     }
-    // The prediction is about the |+i⟩ start, whichever the unknown qubit had.
+    // A right prediction does not save a program that does not sort.
     const wrong = launch(ready(pilot, "sh"), () => 0.9);
-    expect(wrong.guess).toBe("|1⟩");
     expect(wrong.launch).toEqual({ outcome: "reversed", predicted: true, mystery: { which: 1, bit: 0 } });
     expect(won(wrong)).toBe(false);
   });
