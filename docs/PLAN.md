@@ -5,7 +5,7 @@ Read this first in every session. Update "Status" and the checkboxes when someth
 ## Status
 - **Phase:** stage 1, new shape (team decision): topic list, and each topic is lesson, textbook tasks, challenge. The sphere is optional in tasks. The "Measurement", "Gates", "Sphere and phase" and "Catch the spy" topics exist (`src/course/`); the earlier three missions were removed (last present in commit `1f62fd3`).
 - **Next:** the team sends changes after trying the four topics. The Ukrainian texts of "Sphere and phase" and "Catch the spy" need a read.
-- **Deploy:** prepared, not published. `.github/workflows/deploy.yml` runs by hand only; owner steps are in the README. Lint and end-to-end tests (ARCHITECTURE.md, section 11) do not exist yet.
+- **Deploy:** published 2027-01-02. Main site: https://cosmo-quant-production.up.railway.app (Railway, builds `main`; usage-based, so check the remaining credit before judging). Second copy: https://astrashenokp.github.io/cosmo-quant/. Pages from `main` only; Dependabot alerts, CodeQL, secret scanning and private vulnerability reporting are on, no open alerts. Still open from SECURITY.md section 9: two-factor for both members, and accepting the shared `github.io` origin. `.github/workflows/deploy.yml` runs by hand only; owner steps are in the README. Lint and end-to-end tests (ARCHITECTURE.md, section 11) do not exist yet.
 
 ## Seven days, two people
 Our own target, earlier than the [official deadline](hackathon.md). A is code, B is content and presentation.
@@ -54,7 +54,7 @@ Only puzzles 1, 2 and 4 are close to difficulties found in studies ([research/02
 | Is predicting enough to be different? | No. What should make us different: you read code and picture the result, at the end with no sphere. We have not checked that no one else does this |
 
 **Order**
-1. [ ] Publish the current app.
+1. [x] Publish the current app.
 2. [x] Fix the Autopilot prediction (below).
 3. [x] Puzzle screen, all seven (`course/puzzles.ts`, `ui/Puzzles.tsx`), checked by `quantum-verifier`.
 4. [ ] Three students try it without help. Write down first answers, the last puzzle, where they stop.
@@ -94,7 +94,7 @@ Only puzzles 1, 2 and 4 are close to difficulties found in studies ([research/02
 ## For judges: the repository (reviewed, not yet done)
 Reader: a hackathon judge with a few minutes who may ask about the code. Goal: sees the app working in under a minute.
 
-- [ ] Publish on GitHub Pages (owner, steps in README); then the live link under the first paragraph
+- [x] Publish on GitHub Pages; live link under the first paragraph
 - [ ] "Try it" link that opens the sphere ready for H H against H Z H
 - [ ] One screenshot under the first paragraph
 - [ ] "How it works": the `src/` folders and one answer traced from click to result

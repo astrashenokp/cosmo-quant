@@ -2,6 +2,8 @@
 
 H twice on |0⟩ always gives 0. Put a Z between them and you always get 1, although Z alone changes no odds. Qubit lab helps you picture why: short lessons, a 3D Bloch sphere and textbook tasks, in English and Ukrainian. For first and second year students and curious beginners.
 
+**Try it:** https://cosmo-quant-production.up.railway.app
+
 Working name; early stage. Plan: [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
@@ -16,7 +18,7 @@ npm run preview   # serve the build
 ```
 
 ## Publish (repository owner)
-Nothing is published automatically. Read the release checklist in [docs/SECURITY.md](docs/SECURITY.md), section 9, first.
+The main site runs on Railway, which builds the `main` branch from this repository (variables `RAILPACK_NODE_VERSION=24` and `RAILPACK_SPA_OUTPUT_DIR=dist`, no start command). The steps below are for the second copy on GitHub Pages, where nothing is published automatically. Read the release checklist in [docs/SECURITY.md](docs/SECURITY.md), section 9, first.
 
 1. Commit and push to `main` first. On the free plan the repository must be public.
 2. On GitHub: Settings, Pages, "Build and deployment", set Source to "GitHub Actions".
@@ -38,6 +40,9 @@ Nothing is published automatically. Read the release checklist in [docs/SECURITY
 - The matching Qiskit code under single-qubit lesson steps without a mid-way measurement, and under numeric tasks once answered or the solution is opened
 - "Challenge a friend": a link that opens a task with the answer hidden
 - Solved tasks and first puzzle answers are remembered in your browser only
+
+## Privacy
+No accounts, no analytics, and the app sends nothing anywhere. Your solved tasks, first puzzle answers and language stay in this browser; clearing the site data removes them. The services that host the site, [Railway](https://railway.com/legal/privacy) and, for the second copy, [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), can log visitor IP addresses.
 
 ## Licence
 Code: [MIT](LICENSE). Lessons, tasks and interface texts: [CC BY 4.0](LICENSE-TEXTS.md).
