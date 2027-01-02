@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { step as runStep, type Run } from "../course/circuit";
 import { toQiskit } from "../course/qiskit";
-import { judge, parseAnswer, type QuizTask, type Verdict } from "../course/task";
+import { judge, parseAnswer, usesSphere, type QuizTask, type Verdict } from "../course/task";
 import { ZERO, apply, bloch, countZeros, path, type Gate, type State, type Vec3 } from "../sim/qubit";
 import { Bars } from "./Bars";
 import { Code } from "./Code";
@@ -51,6 +51,7 @@ export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, d
   }, [watched, run]);
 
   const value = task.kind === "choice" ? chosen : parseAnswer(answer, task.kind);
+  const why = task.kind === "choice" && chosen !== null ? task.why?.[chosen] : undefined;
 
   const check = () => {
     if (value === null) return;
@@ -139,7 +140,7 @@ export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, d
           </p>
         )}
         {verdict && verdict !== "right" && (
-          <p>{t(lang, task.kind !== "choice" ? FEEDBACK[verdict] : task.demos.length ? "fbChoice" : "fbNoDemo")}</p>
+          <p>{why ? why[lang] : t(lang, task.kind !== "choice" ? FEEDBACK[verdict] : task.demos.length ? "fbChoice" : "fbNoDemo")}</p>
         )}
         {verdict === "right" && peeked && <p class="help">{t(lang, "notCounted")}</p>}
         {open && <p class="explain">{task.solution[lang]}</p>}
@@ -152,7 +153,7 @@ export function TaskCard({ lang, task, visual, show, onSolved, peeked, onPeek, d
           : toQiskit(task.state, [], 100)} />
       )}
       <Stuck lang={lang} />
-      {visual && !tried && !peeked && <p class="help">{t(lang, "tryFirst")}</p>}
+      {visual && usesSphere(task) && !tried && !peeked && <p class="help">{t(lang, "tryFirst")}</p>}
 
       {visual && task.kind === "percent" && (
         <>

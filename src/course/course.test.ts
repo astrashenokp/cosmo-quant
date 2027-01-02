@@ -15,6 +15,7 @@ describe("textbook answers", () => {
     ["minus-both", 36], ["minus-one", 64], ["roots", 100 / 3], ["twice", 1000],
     ["peek-zero", 250], ["peek-one", 750], ["three-rounds", 125],
     ["x-h", 5000], ["x-h-h", 0], ["h-z-h", 1000], ["turn-120", 250],
+    ["qubit-missing", 36], ["qubit-twice", 360],
   ] as const)("%s is %d", (id, want) => expect(value(id)).toBeCloseTo(want, 9));
 
   it("uses only valid states and unique ids", () => {
@@ -27,7 +28,7 @@ describe("textbook answers", () => {
   it("has every text in both languages", () => {
     const texts = [
       ...TOPICS.flatMap((topic) => topic.lesson.flatMap((s) => [s.title, s.body])),
-      ...tasks.flatMap((t) => [t.ask, t.solution, ...(t.kind === "choice" ? [...t.options, ...t.demos.map((d) => d.label)] : [])]),
+      ...tasks.flatMap((t) => [t.ask, t.solution, ...(t.kind === "choice" ? [...t.options, ...t.demos.map((d) => d.label), ...(t.why ?? []).filter((w) => w !== null)] : [])]),
     ];
     for (const text of texts) {
       expect(text.en).toBeTruthy();

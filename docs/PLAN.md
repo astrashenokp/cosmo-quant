@@ -3,8 +3,8 @@
 Read this first in every session. Update "Status" and the checkboxes when something changes. No dates: we work when we have time.
 
 ## Status
-- **Phase:** stage 1, new shape (team decision): topic list, and each topic is lesson, textbook tasks, challenge. The sphere is optional in tasks. The "Measurement", "Gates", "Sphere and phase" and "Catch the spy" topics exist (`src/course/`); the earlier three missions were removed (last present in commit `1f62fd3`).
-- **Next:** the team sends changes after trying the four topics. The Ukrainian texts of "Sphere and phase" and "Catch the spy" need a read.
+- **Phase:** stage 1, new shape (team decision): topic list, and each topic is lesson, textbook tasks, challenge. The sphere is optional in tasks. The "The qubit", "Measurement", "Gates", "Sphere and phase", "Catch the spy", "Write your own circuit", "Two qubits", "Entanglement" and "First algorithms" topics exist (`src/course/`), in that order; the earlier three missions were removed (last present in commit `1f62fd3`).
+- **Next:** the team tries the topics and sends changes. The Ukrainian texts of "The qubit", "Sphere and phase", "Catch the spy", "Write your own circuit" and the three two-qubit topics need a read. Those five newest topics still need `quantum-verifier` and `slop-checker` on the text as shown, and a try on a real phone. The two-qubit topics were built from [levels/02](levels/02-next-topics.md); left out: its "show the math" blocks and the no-editor variants of the two challenges.
 - **Deploy:** published 2027-01-02. Main site: https://cosmo-quant-production.up.railway.app (Railway, builds `main`; usage-based, so check the remaining credit before judging). Second copy: https://astrashenokp.github.io/cosmo-quant/. Pages from `main` only; Dependabot alerts, CodeQL, secret scanning and private vulnerability reporting are on, no open alerts. Still open from SECURITY.md section 9: two-factor for both members, and accepting the shared `github.io` origin. `.github/workflows/deploy.yml` runs by hand only; owner steps are in the README. Lint and end-to-end tests (ARCHITECTURE.md, section 11) do not exist yet.
 
 ## Seven days, two people
@@ -62,9 +62,9 @@ Only puzzles 1, 2 and 4 are close to difficulties found in studies ([research/02
 6. [ ] README, screenshot, AI disclosure, Ukrainian read.
 7. [ ] Video and Devpost. Leave the last two days before the [deadline](hackathon.md) for this.
 
-**Cut line.** Only if 1–5 are done with a week to spare: after the last puzzle, "now write your own" (gate and measure lines only, strict parser, no `eval`, checked against our `toQiskit`).
+**Write your own.** Built as its own topic, not after the last puzzle: one qubit, gate lines only (no measure), strict parser (`course/parse.ts`), no `eval`.
 
-**Dropped for now:** the "Qubit" topic, the other drafted missions, more textbook tasks, circuit editor, two qubits, community features.
+**Dropped for now:** the other drafted missions, more textbook tasks, circuit editor, community features. The "Qubit" topic, typing your own code and two qubits are no longer dropped: they are built.
 
 **Effort** (agent estimate, not measured): puzzles 3–4 person-days, typing: about 150 more lines of code. Build them apart from `TaskCard`, in new `course/puzzles.ts` and `ui/Puzzles.tsx`.
 
@@ -101,7 +101,7 @@ Reader: a hackathon judge with a few minutes who may ask about the code. Goal: s
 - [x] "How it works": the `src/` folders and one answer traced from click to result
 - [ ] README order: idea, link, picture, try this, five features, how it works, run it; publish steps move to `docs/`
 - [ ] Run it: `git clone` line, `node -v` check, use the live link if Node is old
-- [ ] Team, video and known limits (one qubit; not yet tried with learners), with placeholders
+- [ ] Team, video and known limits (two qubits at most; not yet tried with learners), with placeholders
 - [x] Workflow that runs tests and build on every push (pinned actions, read-only)
 
 Decided against for now: a GIF, enforcing the Node version, an outside second opinion.
@@ -132,7 +132,7 @@ Each stage ends with something that works.
 - [ ] The team approves the sample
 - [x] Gates topic
 - [x] Sphere and phase topic, with the "Autopilot" challenge (`src/course/phase.ts`, rules in `autopilot.ts`)
-- [ ] Topic: qubit. Tasks only from openly licensed textbooks, credited (see research/08); check each licence and solution
+- [x] Topic: qubit (`src/course/qubit.ts`). Its tasks are our own, not from textbooks as first planned; the team should confirm that
 - [x] The matching Qiskit code under lessons and solved tasks, read-only
 - [x] "Challenge a friend": a link with the answer hidden (`#task=<id>`, strict parsing)
 - [x] "Stuck?" panel: outside places to ask (no in-game hints, team decision)
@@ -153,8 +153,8 @@ Numeric answers are computed by the simulator; multiple-choice keys are written 
 
 ### 3. Quantum programming
 - [ ] Circuit view and editor
-- [ ] Two qubits, controlled gates, entanglement (needs a new picture: spheres cannot show it)
-- [ ] Player writes a small circuit to reach a goal
+- [x] Two qubits, `cx`, entanglement, Deutsch and 2-qubit Grover (four signed amplitude bars instead of spheres)
+- [x] Player writes a small circuit to reach a goal (one and two qubits, `course/write.ts`)
 
 ### 4. People
 - [ ] Our own GitHub Discussions, once someone commits to answering

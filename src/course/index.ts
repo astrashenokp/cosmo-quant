@@ -1,10 +1,15 @@
+import { ALGORITHMS } from "./algorithms";
+import { ENTANGLE } from "./entangle";
 import { GATES } from "./gates";
 import { MEASUREMENT } from "./measurement";
 import { PHASE } from "./phase";
+import { QUBIT } from "./qubit";
 import { SPY } from "./spy";
 import type { Topic } from "./task";
+import { TWO } from "./two";
+import { WRITE } from "./write";
 
-export const TOPICS: readonly Topic[] = [MEASUREMENT, GATES, PHASE, SPY];
+export const TOPICS: readonly Topic[] = [QUBIT, MEASUREMENT, GATES, PHASE, SPY, WRITE, TWO, ENTANGLE, ALGORITHMS];
 
 export const tasksOf = (topic: Topic) => [...topic.practice, topic.challenge];
 

@@ -2,8 +2,6 @@ import { TOPICS, tasksOf } from "../course";
 import type { Topic } from "../course/task";
 import { t, type Lang } from "./strings";
 
-const SOON = ["topicQubit"] as const;
-
 export function Topics({ lang, solved, open }: { lang: Lang; solved: string[]; open: (id: Topic["id"]) => void }) {
   return (
     <>
@@ -18,11 +16,6 @@ export function Topics({ lang, solved, open }: { lang: Lang; solved: string[]; o
           </span>
         </button>
       ))}
-      <ul class="soon">
-        {SOON.map((key) => (
-          <li key={key}>{t(lang, key)} <span class="help">{t(lang, "soon")}</span></li>
-        ))}
-      </ul>
     </>
   );
 }

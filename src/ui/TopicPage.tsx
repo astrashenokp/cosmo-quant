@@ -3,6 +3,8 @@ import type { Pilot } from "../course/autopilot";
 import type { Game } from "../course/bb84";
 import { usesSphere, type Topic } from "../course/task";
 import { Autopilot } from "./Autopilot";
+import { PairPlayground } from "./PairPlayground";
+import { PairWriteCard } from "./PairWriteCard";
 import { Playground } from "./Playground";
 import { Share } from "./Share";
 import { SpyGame } from "./SpyGame";
@@ -10,6 +12,7 @@ import { LessonStrip } from "./Strip";
 import type { Scene } from "./scene";
 import { t, type Lang } from "./strings";
 import { TaskCard } from "./TaskCard";
+import { WriteCard } from "./WriteCard";
 
 export type Place = { part: "learn" | "practice" | "challenge"; lesson: number; task: number; visual: boolean };
 
@@ -57,6 +60,7 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
       <button class="link" onClick={back}>← {t(lang, "topics")}</button>
       <h2>{t(lang, topic.title)}</h2>
       <p class="story">{t(lang, topic.story)}</p>
+      {topic.note && <p class="help">{topic.note[lang]}</p>}
       <nav class="row">
         {PARTS.map((p) => (
           <button key={p} class="tab" aria-current={p === part ? "page" : undefined} onClick={() => go({ part: p })}>
@@ -72,6 +76,8 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
           <p>{step.body[lang]}</p>
           {step.strip ? (
             <LessonStrip key={lesson} lang={lang} mode={step.strip} />
+          ) : step.pair ? (
+            <PairPlayground key={lesson} lang={lang} step={step} />
           ) : (
             <Playground key={lesson} lang={lang} step={step} show={show} />
           )}
@@ -117,6 +123,12 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
             <Autopilot key={`${current.id}-${visit}`} lang={lang} task={current} pilot={pilot} setPilot={setPilot} show={show} onSolved={() => onSolved(current.id)} />
           ) : current.kind === "spy-game" ? (
             <SpyGame key={`${current.id}-${visit}`} lang={lang} task={current} game={game} setGame={setGame} onSolved={() => onSolved(current.id)} />
+          ) : current.kind === "write-pair" ? (
+            <PairWriteCard key={`${current.id}-${visit}`} lang={lang} task={current}
+              onSolved={() => onSolved(current.id)} peeked={peeked.includes(current.id)} onPeek={() => onPeek(current.id)} done={solved.includes(current.id)} />
+          ) : current.kind === "write" ? (
+            <WriteCard key={`${current.id}-${visit}`} lang={lang} task={current} visual={visual} show={show}
+              onSolved={() => onSolved(current.id)} peeked={peeked.includes(current.id)} onPeek={() => onPeek(current.id)} done={solved.includes(current.id)} />
           ) : (
             <TaskCard key={`${current.id}-${visit}`} lang={lang} task={current} visual={visual} show={show}
               onSolved={() => onSolved(current.id)} peeked={peeked.includes(current.id)} onPeek={() => onPeek(current.id)} done={solved.includes(current.id)} />
@@ -131,8 +143,8 @@ export function TopicPage({ lang, topic, place, setPlace, solved, onSolved, show
           )}
           <Share key={`share-${current.id}`} lang={lang} id={current.id} />
           <p class="help source">
-            {/* The Autopilot is our own game, so it credits no book. */}
-            {current.kind !== "autopilot" && (
+            {/* The Autopilot and our own topics credit no book. */}
+            {source && current.kind !== "autopilot" && (
               <>
                 {current.kind === "spy-game" ? t(lang, "basedOn") : t(lang, "adapted", { from: current.from })} <a href={source.url} target="_blank" rel="noreferrer">{source.book}</a> ({source.author}),{" "}
                 <a href={source.licenceUrl} target="_blank" rel="noreferrer">{source.licence}</a>.{" "}

@@ -14,7 +14,7 @@ const z = { name: "z" } as const;
 
 describe("topic order", () => {
   it("puts the phase topic between Gates and the spy", () =>
-    expect(TOPICS.map((t) => t.id)).toEqual(["measurement", "gates", "phase", "spy"]));
+    expect(TOPICS.map((t) => t.id)).toEqual(["qubit", "measurement", "gates", "phase", "spy", "write", "two", "entangle", "algorithms"]));
 });
 
 describe("what the lesson claims", () => {

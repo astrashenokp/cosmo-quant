@@ -1,4 +1,5 @@
 // Shared by all topics. Answers of numeric tasks are never typed in: they are computed.
+import type { Op, Pair } from "../sim/pair";
 import { probabilityOfZero, type Gate, type State } from "../sim/qubit";
 import { chanceOfFinalZero, type Instruction } from "./circuit";
 
@@ -6,6 +7,9 @@ export type Text = { en: string; uk: string };
 
 /** A state with real amplitudes a|0> + b|1>. */
 export const real = (a: number, b: number): State => [[a, 0], [b, 0]];
+
+/** Two qubits with real amplitudes, in the order 00, 01, 10, 11. */
+export const realPair = (a: number, b: number, c: number, d: number): Pair => [[a, 0], [b, 0], [c, 0], [d, 0]];
 
 const BY = { licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" };
 
@@ -44,6 +48,8 @@ export type LessonStep = {
   once?: true;
   /** A strip of qubits sent from Alice to Bob, instead of one qubit. */
   strip?: "compare" | "check";
+  /** Two qubits: `prepare` makes the start from 00, `lines` become buttons ("box" and "mirror" are not gates). */
+  pair?: { prepare: readonly Op[]; lines: readonly string[]; box?: "deutsch" | "card" };
 };
 
 /** Something to watch on the sphere for a multiple-choice task. */
@@ -64,27 +70,58 @@ export type Task = {
       /** A recognisable slip with its own hint. */
       slip?: { answer: number; verdict: "forgot-stopped" };
     }
-  | { kind: "choice"; options: readonly Text[]; correct: number; demos: readonly Demo[] }
+  | {
+      kind: "choice"; options: readonly Text[]; correct: number; demos: readonly Demo[];
+      /** A hint for each wrong option, null for the right one. */
+      why?: readonly (Text | null)[];
+    }
+  /** The player types a one-qubit program; `answer` is one that works. */
+  | {
+      kind: "write"; allowed: readonly ("x" | "h" | "z" | "s")[]; maxLines: number;
+      tests: readonly { start: State; goal: State }[];
+      answer: readonly ("x" | "h" | "z" | "s")[];
+    }
+  /** The player types a two-qubit program; `answer` is one that works. */
+  | {
+      kind: "write-pair"; allowed: readonly ("h" | "x" | "z" | "cx")[]; maxLines: number;
+      /** The program alone, without the frame, must take every start to its goal. */
+      tests: readonly { start: Pair; goal: Pair }[];
+      answer: string;
+      /** Lines the task runs around the program. The run starts at 00. */
+      frame?: { before: readonly Op[]; after: readonly Op[] };
+      /** Asked before the run; the simulator says which answer is right. */
+      predict: { ask: Text } & (
+        | { kind: "results"; before: readonly Op[] }
+        | { kind: "chances"; options: readonly { label: Text; chances: readonly number[] }[] }
+      );
+    }
   /** The game of "Catch the spy"; `solution` is its note on the math. */
   | { kind: "spy-game" }
   /** The game of "Sphere and phase"; `solution` describes the gates. */
   | { kind: "autopilot" }
 );
 
+export type PracticeTask = Exclude<Task, { kind: "spy-game" | "autopilot" }>;
 /** A task with one answer to check. */
-export type QuizTask = Exclude<Task, { kind: "spy-game" | "autopilot" }>;
+export type QuizTask = Exclude<PracticeTask, { kind: "write" | "write-pair" }>;
+export type WriteTask = Extract<Task, { kind: "write" }>;
+export type PairWriteTask = Extract<Task, { kind: "write-pair" }>;
 
 export const usesSphere = (task: Task) =>
-  task.kind === "percent" || task.kind === "count" || task.kind === "autopilot" || (task.kind === "choice" && task.demos.length > 0);
+  task.kind === "percent" || task.kind === "count" || task.kind === "autopilot" || task.kind === "write" ||
+  (task.kind === "choice" && task.demos.length > 0);
 
 export type Topic = {
-  id: "measurement" | "gates" | "phase" | "spy";
-  title: "topicMeasurement" | "topicGates" | "topicPhase" | "topicSpy";
-  about: "aboutMeasurement" | "aboutGates" | "aboutPhase" | "aboutSpy";
-  story: "storyMeasurement" | "storyGates" | "storyPhase" | "storySpy";
-  source: Source;
+  id: "qubit" | "measurement" | "gates" | "phase" | "spy" | "write" | "two" | "entangle" | "algorithms";
+  title: "topicQubit" | "topicMeasurement" | "topicGates" | "topicPhase" | "topicSpy" | "topicWrite" | "topicTwo" | "topicEntangle" | "topicAlgorithms";
+  about: "aboutQubit" | "aboutMeasurement" | "aboutGates" | "aboutPhase" | "aboutSpy" | "aboutWrite" | "aboutTwo" | "aboutEntangle" | "aboutAlgorithms";
+  story: "storyQubit" | "storyMeasurement" | "storyGates" | "storyPhase" | "storySpy" | "storyWrite" | "storyTwo" | "storyEntangle" | "storyAlgorithms";
+  /** A limit of the topic that the player should know, shown under the story. */
+  note?: Text;
+  /** Missing for a topic whose tasks are our own. */
+  source?: Source;
   lesson: readonly LessonStep[];
-  practice: readonly QuizTask[];
+  practice: readonly PracticeTask[];
   challenge: Task;
 };
 

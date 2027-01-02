@@ -61,7 +61,7 @@ export function App() {
   const [peeked, setPeeked] = useState<string[]>([]);
   const [solved, setSolved] = useState<string[]>(() => savedIds("qubit-lab:solved"));
   // Held here so that visiting the free lab does not lose the reader's place.
-  const [topicId, setTopicId] = useState<Topic["id"]>(linked?.topic ?? "measurement");
+  const [topicId, setTopicId] = useState<Topic["id"]>(linked?.topic ?? "qubit");
   const [places, setPlaces] = useState<Partial<Record<Topic["id"], Place>>>(linked ? { [linked.topic]: placeFor(linked) } : {});
   const topic = TOPICS.find((item) => item.id === topicId)!;
   const place = places[topicId] ?? { part: "learn", lesson: 0, task: 0, visual: false };
@@ -81,7 +81,8 @@ export function App() {
   // The topic list and pages with nothing to draw have no sphere;
   // tasks show it only when asked, without moving the text.
   const open = place.part === "learn" ? null : place.part === "challenge" ? topic.challenge : topic.practice[place.task]!;
-  const noSphere = open ? !usesSphere(open) : !!topic.lesson[place.lesson]!.strip;
+  const step = topic.lesson[place.lesson]!;
+  const noSphere = open ? !usesSphere(open) : !!(step.strip || step.pair);
   const layout = mode === "puzzles" ? (screen >= SCREENS.length ? "reading" : hidden ? "task off" : "task")
     : mode === "topics" || (mode === "topic" && noSphere) ? "reading"
     : mode === "topic" && open ? (place.visual || open.kind === "autopilot" ? "task" : "task off") : undefined;

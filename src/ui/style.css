@@ -91,8 +91,6 @@ aside h2 { margin: 0.25rem 0 0; flex: none; }
 .link:hover { text-decoration: underline; }
 .card { display: flex; flex-direction: column; gap: 0.35rem; flex: none; text-align: left; padding: 1.25rem; background: var(--panel); border-radius: 18px; }
 .card strong { font-size: 1.3rem; letter-spacing: -0.01em; }
-.soon { list-style: none; margin: 0; padding: 0; color: var(--dim); }
-.soon li { padding: 0.7rem 1rem; border: 1px dashed var(--edge); border-radius: 12px; margin-bottom: 0.5rem; }
 .spread { justify-content: space-between; margin: 0.75rem 0 0; }
 .play { border-top: 1px solid var(--edge); margin-top: 0.75rem; padding-top: 0.75rem; }
 .numbers { font-variant-numeric: tabular-nums; margin-bottom: 0.75rem; }
@@ -129,6 +127,7 @@ fieldset { border: 0; margin: 0; padding: 0; width: 100%; }
 .option { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem; padding: 0.7rem 0.9rem; background: var(--raised); border: 1px solid transparent; border-radius: 12px; cursor: pointer; }
 .option:has(:checked) { border-color: var(--accent); }
 .option input { accent-color: var(--accent); }
+textarea { display: block; width: 100%; margin: 0.35rem 0 0.75rem; padding: 0.6rem 0.75rem; resize: vertical; color: var(--text); background: var(--bg); border: 1px solid var(--edge); border-radius: 8px; font: 16px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .stuck { margin-top: 0.75rem; border-top: 1px solid var(--edge); padding-top: 0.5rem; }
 .stuck summary { cursor: pointer; color: var(--accent); padding: 0.35rem 0; }
 .stuck ul { padding-left: 1.1rem; margin: 0.4rem 0; }
@@ -151,6 +150,16 @@ pre { margin: 0.4rem 0 0; padding: 0.75rem; overflow-x: auto; background: var(--
   main .flat { position: static; grid-template-rows: auto auto auto; }
   html:has(.flat) { scroll-padding-top: 0; }
 }
+
+/* Two qubits: four signed amplitude bars and four counts. */
+.amps { margin: 0.5rem 0; }
+.amps svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+.amps rect { fill: var(--accent); }
+.amps rect.minus { fill: color-mix(in srgb, var(--accent) 20%, transparent); stroke: var(--accent); stroke-width: 3; }
+.amps line { stroke: var(--dim); }
+.amps text { fill: var(--text); font-size: 13px; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.counts { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0.25rem 0; padding: 0; font-variant-numeric: tabular-nums; }
+legend { padding: 0; margin-bottom: 0.5rem; }
 
 /* "Catch the spy": one chip for each qubit. */
 .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); gap: 0.35rem; list-style: none; margin: 0.5rem 0; padding: 0; }

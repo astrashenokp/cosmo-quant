@@ -13,7 +13,7 @@ Requirements: [hackathon.md](hackathon.md). Everything in [brackets] is for the 
 
 **What we built.** A website that opens on seven puzzles: read a few lines of Qiskit, say where the arrow on the Bloch sphere ends, then watch it fly. Behind them, each topic has a short lesson you can play with, textbook tasks and one challenge. In Measurement, Gates and Sphere and phase you answer the tasks first, then use the 3D Bloch sphere to check: step through a circuit, compare choices or run 100 shots. Single-qubit lesson steps without a mid-way measurement show Qiskit code for their state and gates, and numeric tasks show the full experiment once answered. A link challenges a friend with the answer hidden, and "Stuck?" lists places to ask people.
 
-**What works now.** Four topics (Measurement; Gates; Sphere and phase, with a game where you program a qubit's flight; Catch the spy, with a game about the BB84 key exchange) and a free lab for one qubit. No accounts and no server.
+**What works now.** Nine topics: The qubit; Measurement; Gates; Sphere and phase, with a game where you program a qubit's flight; Catch the spy, with a game about the BB84 key exchange; Write your own circuit, where you type Qiskit gate lines; Two qubits; Entanglement; and First algorithms (toy versions of Deutsch and Grover). There is also a free lab for one qubit. No accounts and no server.
 
 **Built with.** TypeScript, Preact, Three.js, Vite, Vitest. Tasks adapted from QWorld Bronze-Qiskit and Silver and from Hughes et al., Quantum Computing for the Quantum Curious (all CC BY 4.0).
 
@@ -39,7 +39,7 @@ The rules require stating the division first. Record the published site in a fre
 | 0:55 | Gates, practice task 3: type 500, "Check"; switch on "Show on the sphere"; "Do the next step" four times; type 1000, "Check"; then open "The same in Qiskit" | "First you answer. Then you follow each step and see where the arrow really ends, and the same experiment in Qiskit." |
 | 1:35 | Sphere and phase, "Challenge", flight 1: "H", predict \|+⟩, "Launch" (it misses); "Clear", "S", "H", predict \|−i⟩, "Launch" (it lands) | "Now you fly. Build the program, predict where it would take a different start, then launch. This one misses. With S in front it lands." |
 | 1:55 | Switch to Ukrainian | "And it all works in Ukrainian." |
-| 2:05 | [A diagram or the code, shown by a team member] | "How it works: our own one-qubit simulator computes the numeric answers, Three.js draws the sphere, there is no server. [What we learned.]" |
+| 2:05 | [A diagram or the code, shown by a team member] | "How it works: our own one- and two-qubit simulator computes the numeric answers, Three.js draws the sphere for one qubit, there is no server. [What we learned.]" |
 | 2:25 | The two flights again (reuse the 0:00 footage) | "The code and lesson texts were mostly written with AI, and our README says so. Predict first, then look." |
 
 Before recording: [each team member can explain their part of the code].
