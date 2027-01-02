@@ -78,7 +78,8 @@ Only puzzles 1, 2 and 4 are close to difficulties found in studies ([research/02
 - [ ] `spy.ts`: split the two long instruction paragraphs into numbered steps.
 - [ ] `docs/ARCHITECTURE.md` still says no code exists and describes parts we did not build.
 - [ ] `qubit-quest-docs.zip` is tracked in git; decide before the repository is public.
-- [ ] No tests or build run on push.
+- [x] No tests or build run on push (`ci.yml`).
+- [x] Puzzle 4's different question gave away that it has two ends; all puzzles now ask the same and allow several picks.
 - [ ] From a headless-browser playthrough (no real phone):
   - ~~choice questions can be solved by clicking until green~~ a wrong pick is no longer counted until reload;
   - Back leaves the app, and reload returns to the topic list;
@@ -96,12 +97,12 @@ Reader: a hackathon judge with a few minutes who may ask about the code. Goal: s
 
 - [x] Publish on GitHub Pages; live link under the first paragraph
 - [ ] "Try it" link that opens the sphere ready for H H against H Z H
-- [ ] One screenshot under the first paragraph
-- [ ] "How it works": the `src/` folders and one answer traced from click to result
+- [x] One screenshot under the first paragraph
+- [x] "How it works": the `src/` folders and one answer traced from click to result
 - [ ] README order: idea, link, picture, try this, five features, how it works, run it; publish steps move to `docs/`
 - [ ] Run it: `git clone` line, `node -v` check, use the live link if Node is old
 - [ ] Team, video and known limits (one qubit; not yet tried with learners), with placeholders
-- [ ] Workflow that runs tests and build on every push (pinned actions, read-only)
+- [x] Workflow that runs tests and build on every push (pinned actions, read-only)
 
 Decided against for now: a GIF, enforcing the Node version, an outside second opinion.
 

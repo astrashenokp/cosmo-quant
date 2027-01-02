@@ -4,7 +4,27 @@ H twice on |0⟩ always gives 0. Put a Z between them and you always get 1, alth
 
 **Try it:** https://cosmo-quant-production.up.railway.app
 
+![The first puzzle: two H gates next to the Bloch sphere](docs/screenshot.png)
+
 Working name; early stage. Plan: [docs/PLAN.md](docs/PLAN.md).
+
+## Try this
+On the first screen, answer `H H`, then `H Z H`, and watch both flights. The last two puzzles hide the sphere until you answer.
+
+## How it works
+A static site: TypeScript, Preact and Three.js, with our own one-qubit simulator and no server.
+
+| Folder | What is in it |
+|---|---|
+| `src/sim/` | The qubit: gates, measurement, the arrow's position |
+| `src/course/` | Puzzles, lessons, tasks and game rules, with no interface code |
+| `src/ui/` | Screens and the English and Ukrainian strings |
+| `src/render/` | The 3D sphere |
+
+One puzzle answer, from click to result:
+1. `ui/Puzzles.tsx` collects the points you picked and calls `isRight`.
+2. `endsOf` in `course/puzzles.ts` runs the circuit from |0⟩ through `sim/qubit.ts`. No answer key is typed in.
+3. Your first result is saved in the browser, and `flight` gives the sphere the path to draw.
 
 ## Run it
 Needs Node.js 22.12 or a later 22.x, 24.x, or 26 and newer.

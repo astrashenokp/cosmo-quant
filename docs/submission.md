@@ -37,7 +37,7 @@ The rules require stating the division first. Record the published site in a fre
 | 0:20 | Topic list | "We are [team]. Students learn these gates on paper and often cannot see them. We built a place to practise seeing them." |
 | 0:35 | Gates, "Z flips a sign": press Z | "Z keeps the chances of 0 and 1 the same, yet here the arrow swings to the other side. The next H turns that difference into 1 instead of 0." |
 | 0:55 | Gates, practice task 3: type 500, "Check"; switch on "Show on the sphere"; "Do the next step" four times; type 1000, "Check" | "First you answer. Then you follow each step and see where the arrow really ends." |
-| 1:35 | Sphere and phase, "Challenge", flight 1: "H", predict \|+i⟩, "Launch" (it misses); "Clear", "S", "H", predict \|0⟩, "Launch" (it lands) | "Now you fly. Build the program, predict where the arrow ends, then launch. This one misses. With S in front it lands." |
+| 1:35 | Sphere and phase, "Challenge", flight 1: "H", predict \|+⟩, "Launch" (it misses); "Clear", "S", "H", predict \|−i⟩, "Launch" (it lands) | "Now you fly. Build the program, predict where the arrow ends, then launch. This one misses. With S in front it lands." |
 | 1:55 | Gates task: open "The same in Qiskit"; switch to Ukrainian | "The same experiment in Qiskit. And it all works in Ukrainian." |
 | 2:05 | [A diagram or the code, shown by a team member] | "How it works: our own one-qubit simulator computes the numeric answers, Three.js draws the sphere, there is no server. [What we learned.]" |
 | 2:25 | The two piles again | "The code and lesson texts were mostly written with AI, and our README says so. Predict first, then look." |

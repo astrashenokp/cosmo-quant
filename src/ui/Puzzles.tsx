@@ -65,8 +65,8 @@ export function Puzzles({ lang, at, setAt, first, setFirst, setHidden, show, toT
 
   const pick = (puzzle: Puzzle, ket: Ket) => {
     const now = picked[puzzle.id] ?? [];
-    const many = endsOf(puzzle).length > 1;
-    const next = now.includes(ket) ? now.filter((k) => k !== ket) : many ? [...now, ket] : [ket];
+    // The same for every puzzle: a different control would tell which one has several ends.
+    const next = now.includes(ket) ? now.filter((k) => k !== ket) : [...now, ket];
     setPicked({ ...picked, [puzzle.id]: next });
   };
 
@@ -109,7 +109,7 @@ export function Puzzles({ lang, at, setAt, first, setFirst, setHidden, show, toT
             <h2>{t(lang, "puzzleN", { n: before + i + 1, total: PUZZLES.length })}</h2>
             <pre>{lines(puzzle)}</pre>
             <div role="group" aria-labelledby={`ask-${puzzle.id}`}>
-              <p id={`ask-${puzzle.id}`}>{t(lang, many ? "puzzleAskMany" : "puzzleAsk")}</p>
+              <p id={`ask-${puzzle.id}`}>{t(lang, "puzzleAsk")}</p>
               <div class="row">
                 {KET_NAMES.map((ket) => (
                   <button key={ket} class="tab" aria-pressed={mine.includes(ket)} aria-disabled={given}

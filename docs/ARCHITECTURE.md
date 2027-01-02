@@ -1,6 +1,7 @@
 # Architecture
 
-> Draft written by AI (Claude), 31.12.2026. No code exists yet. Sizes and speeds below are targets, not measurements. Security is in [SECURITY.md](SECURITY.md).
+> **Written before the code and out of date in places.** For what is built, read "How it works" in the [README](../README.md).
+> Draft written by AI (Claude), 31.12.2026. Sizes and speeds below are targets, not measurements. Security is in [SECURITY.md](SECURITY.md).
 
 ## Stage 1 (overrides the rest where they differ)
 
